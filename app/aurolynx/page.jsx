@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -6,7 +8,7 @@ import { kits, kitAudience } from "@/data/kits";
 export const metadata = {
   title: "Aurolynx Robotics & STEM Learning Kits | Exabyte Academy",
   description:
-    "Aurolynx — robotics and STEM learning kits that turn scientific concepts into hands-on experiences. Coming soon from Exabyte Academy.",
+    "Aurolynx — robotics and STEM learning kits that turn scientific concepts into hands-on experiences. From Exabyte Academy.",
 };
 
 export default function AurolynxPage() {
@@ -16,16 +18,27 @@ export default function AurolynxPage() {
         background="none"
         className="aurolynx-hero overflow-hidden text-white"
       >
-        <div className="relative z-10">
-          <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
-            Aurolynx — Robotics &amp; STEM Learning Kits
-          </h1>
-          <p className="mt-4 max-w-xl text-white/90">
-            Turning scientific concepts into hands-on experiences. Make science
-            tangible with practical learning kits that help students discover
-            electricity, electronics and robotics through experiments and
-            real-world activities.
-          </p>
+        <div className="relative z-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
+              Aurolynx — Robotics &amp; STEM Learning Kits
+            </h1>
+            <p className="mt-4 max-w-xl text-white/90">
+              Turning scientific concepts into hands-on experiences. Make
+              science tangible with practical learning kits that help students
+              discover electricity, electronics and robotics through experiments
+              and real-world activities.
+            </p>
+          </div>
+          <div className="w-64 shrink-0 self-center rounded-2xl bg-white p-3 shadow-lg lg:w-80">
+            <img
+              src="/images/aurolynx-logo.png"
+              alt="Aurolynx: tech innovators, shaping future minds. Explore, develop, evolve."
+              width={700}
+              height={541}
+              className="h-auto w-full"
+            />
+          </div>
         </div>
       </Section>
 
@@ -38,23 +51,28 @@ export default function AurolynxPage() {
         </h2>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {kits.map((kit) => (
-            <Card
+            <Link
               key={kit.slug}
-              className="h-full flex flex-col border-peach-line"
+              href={`/aurolynx/${kit.slug}`}
+              className="group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              <div className="flex items-center justify-between gap-4">
-                <span className="font-heading text-sm font-semibold text-peach-deep">
-                  {kit.number}
-                </span>
-                <span className="rounded-full bg-peach-soft px-3 py-1 text-xs font-semibold text-peach-deep">
-                  Coming soon
-                </span>
-              </div>
-              <h3 className="mt-3 font-heading text-xl font-semibold text-ink">
-                {kit.name}
-              </h3>
-              <p className="mt-2 text-sm text-navy/80">{kit.description}</p>
-            </Card>
+              <Card className="flex h-full items-center justify-between gap-4 border-peach-line transition-shadow group-hover:shadow-md">
+                <div>
+                  <span className="font-heading text-sm font-semibold text-peach-deep">
+                    {kit.number}
+                  </span>
+                  <h3 className="mt-1 font-heading text-xl font-semibold text-ink group-hover:underline">
+                    {kit.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-navy/80">{kit.description}</p>
+                </div>
+                <FaChevronRight
+                  size={16}
+                  className="shrink-0 text-peach-deep"
+                  aria-hidden="true"
+                />
+              </Card>
+            </Link>
           ))}
         </div>
       </Section>
