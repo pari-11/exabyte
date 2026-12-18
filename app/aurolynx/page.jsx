@@ -1,4 +1,3 @@
-import { FaCheckCircle } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -24,8 +23,8 @@ export default function AurolynxPage() {
           <p className="mt-4 max-w-xl text-white/90">
             Turning scientific concepts into hands-on experiences. Make science
             tangible with practical learning kits that help students discover
-            electricity, magnetism, electronics and mechanics through
-            experiments and real-world activities.
+            electricity, electronics and robotics through experiments and
+            real-world activities.
           </p>
         </div>
       </Section>
@@ -41,9 +40,7 @@ export default function AurolynxPage() {
           {kits.map((kit) => (
             <Card
               key={kit.slug}
-              className={`h-full flex flex-col border-peach-line ${
-                kit.highlights ? "sm:col-span-2" : ""
-              }`}
+              className="h-full flex flex-col border-peach-line"
             >
               <div className="flex items-center justify-between gap-4">
                 <span className="font-heading text-sm font-semibold text-peach-deep">
@@ -57,23 +54,6 @@ export default function AurolynxPage() {
                 {kit.name}
               </h3>
               <p className="mt-2 text-sm text-navy/80">{kit.description}</p>
-              {kit.highlights && (
-                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {kit.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2 text-sm text-navy/80"
-                    >
-                      <FaCheckCircle
-                        size={14}
-                        className="shrink-0 text-peach"
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </Card>
           ))}
         </div>

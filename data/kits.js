@@ -1,44 +1,31 @@
 export const kits = [
   {
-    slug: "basic-electricity",
+    slug: "electricity",
     number: "01",
-    name: "Basic Electricity",
+    name: "Electricity Kit",
     description:
       "Discover circuits, switches, polarity and the fundamentals of electricity.",
   },
   {
-    slug: "magnetism",
+    slug: "seven-segment-display",
     number: "02",
-    name: "Magnetism",
+    name: "7 Segment Display Kit",
     description:
-      "Explore magnets, magnetic forces, attraction, repulsion and magnetic properties.",
+      "Wire up a 7 segment display and learn how it lights up numbers.",
   },
   {
-    slug: "electronics",
+    slug: "electronics-components",
     number: "03",
-    name: "Electronics",
+    name: "Electronics Components Kit",
     description:
       "Get to know electronic components, simple circuits and the building blocks of modern devices.",
   },
   {
-    slug: "mechanics",
+    slug: "robot-car",
     number: "04",
-    name: "Mechanics",
+    name: "Robot Car Kit",
     description:
-      "Understand motion, force, gears, levers and simple machines through hands-on activities.",
-  },
-  {
-    slug: "robotics-arduino",
-    number: "05",
-    name: "Robotics & Arduino-Based Kits",
-    description:
-      "Build, code and experiment with exciting robot vehicles and sensor-based projects.",
-    highlights: [
-      "Obstacle Avoider Robot Vehicle Kits",
-      "Line Follower Robot Kits",
-      "Arduino-Based Projects",
-      "Sensor-Based Robotics Kits and more",
-    ],
+      "Build a robot car and experiment with motors, wiring and movement.",
   },
 ];
 
