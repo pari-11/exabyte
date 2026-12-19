@@ -11,6 +11,13 @@ export const site = {
     { label: "Robotics Summer Camp", href: "/robotics-summer-camp" },
     { label: "Aurolynx", href: "/aurolynx", tone: "peach" },
   ],
+  // Shown instead of navLinks on the Aurolynx pages.
+  aurolynxNavLinks: [
+    { label: "Home", href: "/aurolynx", tone: "peach" },
+    { label: "About Us", href: "/aurolynx/about", tone: "peach" },
+    { label: "Kits", href: "/aurolynx#kits", tone: "peach" },
+    { label: "Exabyte Academy", href: "/" },
+  ],
   footerLinks: {
     explore: [
       { label: "Home", href: "/" },

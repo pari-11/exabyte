@@ -8,30 +8,59 @@ import { useEnquiryModal } from "@/components/enquiry/EnquiryModalProvider";
 import { DEMO_TYPE } from "@/lib/enquiryTypes";
 
 function isLinkActive(pathname, href) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const path = pathname.replace(/(.)\/$/, "$1"); // drop a trailing slash
+  if (href === "/" || href === "/aurolynx") return path === href;
+  // "Kits" stays highlighted on each kit's own page.
+  if (href === "/aurolynx#kits") {
+    return path.startsWith("/aurolynx/") && path !== "/aurolynx/about";
+  }
+  return path.startsWith(href);
 }
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { open } = useEnquiryModal();
   const pathname = usePathname();
-  const showDemo = !pathname.startsWith("/aurolynx");
+  const isAurolynx = pathname.startsWith("/aurolynx");
+  const showDemo = !isAurolynx;
+  const navLinks = isAurolynx ? site.aurolynxNavLinks : site.navLinks;
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-line">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between h-20">
         <Link
-          href="/"
-          className="flex flex-col leading-tight rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          href={isAurolynx ? "/aurolynx" : "/"}
+          className="flex items-center gap-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
-          <span className="font-heading text-xl font-semibold text-ink">
-            {site.name}
-          </span>
-          <span className="text-xs text-navy/70">{site.tagline}</span>
+          {isAurolynx ? (
+            <>
+              <img
+                src="/images/aurolynx-mark.png"
+                alt=""
+                className="h-12 w-auto"
+              />
+              <span className="flex flex-col leading-tight">
+                <span className="font-heading text-xl font-bold uppercase tracking-wide text-[#0b2560]">
+                  Aur<span className="text-[#f2a31b]">o</span>lynx
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-widest text-[#0b2560]">
+                  Explore <span className="text-[#f2a31b]">•</span> Develop{" "}
+                  <span className="text-[#f2a31b]">•</span> Evolve
+                </span>
+              </span>
+            </>
+          ) : (
+            <span className="flex flex-col leading-tight">
+              <span className="font-heading text-xl font-semibold text-ink">
+                {site.name}
+              </span>
+              <span className="text-xs text-navy/70">{site.tagline}</span>
+            </span>
+          )}
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          {site.navLinks.map((link) => {
+          {navLinks.map((link) => {
             const active = isLinkActive(pathname, link.href);
             return (
               <Link
@@ -41,7 +70,7 @@ export default function Header() {
                 className={`inline-block rounded-sm font-body underline-offset-4 transition-transform duration-150 hover:-translate-y-0.5 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                   active
                     ? `underline decoration-2 ${link.tone === "peach" ? "text-rose" : "text-primary"}`
-                    : `no-underline ${link.tone === "peach" ? "text-rose" : "text-navy"}`
+                    : `no-underline ${link.tone === "peach" && !isAurolynx ? "text-rose" : "text-navy"}`
                 }`}
               >
                 {link.label}
@@ -91,7 +120,7 @@ export default function Header() {
           id="mobile-menu"
           className="md:hidden w-full border-t border-line bg-white px-4 py-4 flex flex-col gap-4"
         >
-          {site.navLinks.map((link) => {
+          {navLinks.map((link) => {
             const active = isLinkActive(pathname, link.href);
             return (
               <Link
@@ -102,7 +131,7 @@ export default function Header() {
                 className={`inline-block self-start rounded-sm font-body underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                   active
                     ? `underline decoration-2 ${link.tone === "peach" ? "text-rose" : "text-primary"}`
-                    : `no-underline ${link.tone === "peach" ? "text-rose" : "text-navy"}`
+                    : `no-underline ${link.tone === "peach" && !isAurolynx ? "text-rose" : "text-navy"}`
                 }`}
               >
                 {link.label}

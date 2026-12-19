@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
+import OrderButton from "@/components/ui/OrderButton";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kits, kitAudience } from "@/data/kits";
 
@@ -42,7 +43,7 @@ export default function AurolynxPage() {
         </div>
       </Section>
 
-      <Section background="white">
+      <Section background="white" id="kits" className="scroll-mt-20">
         <p className="text-sm font-medium uppercase text-rose">
           Explore. Experiment. Innovate.
         </p>
@@ -51,12 +52,11 @@ export default function AurolynxPage() {
         </h2>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {kits.map((kit) => (
-            <Link
-              key={kit.slug}
-              href={`/aurolynx/${kit.slug}`}
-              className="group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
-              <Card className="flex h-full items-center justify-between gap-4 border-peach-line transition-shadow group-hover:shadow-md">
+            <Card key={kit.slug} className="flex flex-col border-peach-line">
+              <Link
+                href={`/aurolynx/${kit.slug}`}
+                className="group flex flex-1 items-center justify-between gap-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
                 <div>
                   <span className="font-heading text-sm font-semibold text-peach-deep">
                     {kit.number}
@@ -65,14 +65,18 @@ export default function AurolynxPage() {
                     {kit.name}
                   </h3>
                   <p className="mt-2 text-sm text-navy/80">{kit.description}</p>
+                  <p className="mt-3 text-lg font-semibold text-ink">
+                    ₹{kit.price.toLocaleString("en-IN")}
+                  </p>
                 </div>
                 <FaChevronRight
                   size={16}
                   className="shrink-0 text-peach-deep"
                   aria-hidden="true"
                 />
-              </Card>
-            </Link>
+              </Link>
+              <OrderButton kit={kit} className="mt-4" />
+            </Card>
           ))}
         </div>
       </Section>
