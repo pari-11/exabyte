@@ -1,4 +1,10 @@
 export const site = {
+  // Kit discount switch: true shows the sale prices (with the original price
+  // crossed out in red). Set it to false to show the normal prices again.
+  discountActive: true,
+  // Christmas switch: true gives the homepage stat cards their red, snowy look.
+  // Set it to false to go back to normal.
+  christmas: true,
   name: "Exabyte Academy",
   tagline: "Learn. Build. Innovate.",
   phone: "+91 90759 42631",

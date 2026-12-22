@@ -35,10 +35,23 @@ const heroSlides = [
   },
 ];
 
+// While `site.christmas` is on, the teal Christmas kits picture (stacked boxes
+// with a red ribbon) comes first. Otherwise the order above is kept.
+const orderedSlides = site.christmas
+  ? [
+      {
+        ...heroSlides.find((slide) => slide.background.includes("kits-teal")),
+        title: "Year-end sale: the gift they explore, not just unwrap",
+        text: "Aurolynx robotics and electronics kits at special prices, so the holidays turn into a build-it-yourself adventure.",
+      },
+      ...heroSlides.filter((slide) => !slide.background.includes("kits-teal")),
+    ]
+  : heroSlides;
+
 // The sliding banner shared by the Exabyte homepage and the Aurolynx page.
 export default function HomeHero() {
   return (
-    <HeroSlides slides={heroSlides}>
+    <HeroSlides slides={orderedSlides}>
         <div className="mt-5 flex gap-3">
           <Link
             href="/courses"

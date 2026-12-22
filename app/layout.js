@@ -3,6 +3,8 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { EnquiryModalProvider } from "@/components/enquiry/EnquiryModalProvider";
+import ChristmasSnowOverlay from "@/components/ChristmasSnowOverlay";
+import { site } from "@/data/site";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -28,6 +30,7 @@ export default function RootLayout({ children }) {
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-body">
+        {site.christmas && <ChristmasSnowOverlay />}
         <EnquiryModalProvider>
           <Header />
           {children}

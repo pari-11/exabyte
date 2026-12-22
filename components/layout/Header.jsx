@@ -1,5 +1,6 @@
 "use client";
 
+import HangingStar from "@/components/home/HangingStar";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -81,7 +82,7 @@ export default function Header() {
               </span>
             </>
           ) : (
-            <span className="flex flex-col leading-tight">
+            <span className="flex flex-col whitespace-nowrap leading-tight">
               <span className="font-heading text-xl font-semibold text-ink">
                 {site.name}
               </span>
@@ -181,6 +182,24 @@ export default function Header() {
           >
             Chat on WhatsApp
           </a>
+        </div>
+      )}
+      {site.christmas && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-full hidden xl:block"
+          style={{ left: 24 }}
+        >
+          <HangingStar length={90} />
+        </div>
+      )}
+      {site.christmas && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-full hidden xl:block"
+          style={{ right: 24 }}
+        >
+          <HangingStar length={90} style={{ animationDelay: "-2s" }} />
         </div>
       )}
     </header>

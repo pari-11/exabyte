@@ -198,3 +198,62 @@ body {
     #b55765 100%
   );
 }
+
+/* Christmas snow inside cards: flakes fall from the top edge and are clipped by
+   the card, so a fixed distance longer than the card is enough. Still for
+   visitors who prefer reduced motion. */
+@keyframes snowfall {
+  from {
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0px), var(--fall, 300px), 0);
+  }
+}
+
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    top: 30%;
+  }
+}
+
+/* Christmas tree lights: each bulb glows and dims on its own rhythm. */
+.tree-light {
+  animation: tree-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes tree-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-light {
+    animation: none;
+  }
+}
+
+/* Christmas: a star hanging from the nav bar sways from its string */
+.hanging-star {
+  transform-origin: 50% 0;
+  animation: star-sway 4.5s ease-in-out infinite;
+}
+@keyframes star-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hanging-star { animation: none; }
+}

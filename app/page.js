@@ -9,6 +9,14 @@ import { DEMO_TYPE } from "@/lib/enquiryTypes";
 import SectionDivider from "@/components/ui/SectionDivider";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import HomeHero from "@/components/home/HomeHero";
+import CardSnow from "@/components/home/CardSnow";
+import GoldFlake from "@/components/home/GoldFlake";
+import SnowDrift from "@/components/home/SnowDrift";
+import SnowCap from "@/components/home/SnowCap";
+import KitPrice from "@/components/ui/KitPrice";
+import SantaHat from "@/components/home/SantaHat";
+import SantaSleigh from "@/components/home/SantaSleigh";
+import ChristmasCracker from "@/components/home/ChristmasCracker";
 import { formats } from "@/data/courses";
 import { site } from "@/data/site";
 import { kits } from "@/data/kits";
@@ -129,19 +137,39 @@ export default function Home() {
       <section className="relative z-10 flow-root bg-mist px-4 pb-4 sm:px-6">
         <dl className="relative -mt-6 mx-auto grid max-w-4xl grid-cols-3 gap-3 sm:gap-6">
           {site.homeStats.map((stat, i) => {
+            const xmas = site.christmas;
             const Icon = statIcons[i % statIcons.length];
             return (
               <div
                 key={stat.label}
-                className="flex flex-col items-center rounded-2xl border border-line bg-white px-2 py-5 text-center shadow-lg sm:px-6 sm:py-7"
+                className={`relative flex flex-col items-center overflow-hidden rounded-2xl border px-2 py-5 text-center shadow-lg sm:px-6 sm:py-7 ${
+                  xmas
+                    ? "border-[#b8404b] bg-gradient-to-b from-[#a82a35] to-[#84202a]"
+                    : "border-line bg-white"
+                }`}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky text-primary sm:h-12 sm:w-12">
+                {xmas && <SnowCap />}
+                <span
+                  className={`relative flex h-10 w-10 items-center justify-center rounded-full sm:h-12 sm:w-12 ${
+                    xmas ? "bg-[#fbf3e0] text-[#a02631]" : "bg-sky text-primary"
+                  }`}
+                >
                   <Icon size={18} aria-hidden="true" />
                 </span>
-                <dt className="mt-3 bg-gradient-to-r from-primary to-accent bg-clip-text font-heading text-3xl font-semibold text-transparent sm:text-4xl">
+                <dt
+                  className={`relative mt-3 font-heading text-3xl font-semibold sm:text-4xl ${
+                    xmas
+                      ? "text-[#fbf3e0]"
+                      : "bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent"
+                  }`}
+                >
                   <CountUp value={stat.value} />
                 </dt>
-                <dd className="mt-1 text-xs font-medium uppercase tracking-wide text-navy/70 sm:text-sm">
+                <dd
+                  className={`relative mt-1 text-xs font-medium uppercase tracking-wide sm:text-sm ${
+                    xmas ? "text-[#f6ead2]/85" : "text-navy/70"
+                  }`}
+                >
                   {stat.label}
                 </dd>
               </div>
@@ -150,20 +178,52 @@ export default function Home() {
         </dl>
       </section>
 
-      <Section background="mist" id="ways" className="scroll-mt-20">
-        <p className="text-sm font-medium uppercase text-primary">
+      <Section
+        background={site.christmas ? "none" : "mist"}
+        id="ways"
+        className={`scroll-mt-20 ${
+          site.christmas
+            ? "relative overflow-hidden bg-gradient-to-b from-[#14224d] to-[#0c1738]"
+            : ""
+        }`}
+      >
+        {site.christmas && (
+          <>
+            <GoldFlake className="absolute left-4 top-4 sm:left-8" />
+            <GoldFlake className="absolute right-4 top-4 sm:right-8" />
+          </>
+        )}
+        <p
+          className={`relative text-sm font-medium uppercase ${
+            site.christmas ? "text-[#e8b85a]" : "text-primary"
+          }`}
+        >
           One goal, two ways in
         </p>
-        <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
+        <h2
+          className={`relative mt-1 font-heading text-2xl sm:text-3xl font-semibold ${
+            site.christmas ? "text-[#fbf3e0]" : "text-ink"
+          }`}
+        >
           Two ways to start
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-navy/80">
+        <p
+          className={`relative mt-3 max-w-2xl text-sm ${
+            site.christmas ? "text-[#f6ead2]/85" : "text-navy/80"
+          }`}
+        >
           Same team, same hands-on approach. Learn with a mentor by your
           side, or on your own with a kit in your hands.
         </p>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="flex h-full flex-col border-t-4 border-t-primary p-8">
+          <Card className="relative flex h-full flex-col border-t-4 border-t-primary p-8">
+            {site.christmas && (
+              <SantaSleigh
+                className="pointer-events-none absolute right-8 sm:right-12"
+                style={{ top: -45 }}
+              />
+            )}
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sky text-primary">
                 <FaChalkboardTeacher size={22} aria-hidden="true" />
@@ -232,7 +292,28 @@ export default function Home() {
             </div>
           </Card>
 
-          <Card className="flex h-full flex-col border-peach-line border-t-4 border-t-peach p-8">
+          <Card className="relative flex h-full flex-col border-peach-line border-t-4 border-t-peach p-8">
+            {site.christmas && (
+              <>
+                <SantaHat
+                  className="absolute"
+                  style={{
+                    // the middle of the fur band sits on the card's corner,
+                    // and the hat is turned to point up and out
+                    left: "calc(100% - 34px)",
+                    top: "-36px",
+                    transformOrigin: "30px 40px",
+                    transform: "rotate(42deg)",
+                  }}
+                />
+                <ChristmasCracker
+                  title="Christmas"
+                  className="mb-4 self-start sm:absolute sm:right-8 sm:top-8 sm:mb-0 sm:rotate-[4deg]"
+                >
+                  Discount!
+                </ChristmasCracker>
+              </>
+            )}
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-peach-soft text-peach-deep">
                 <FaRobot size={22} aria-hidden="true" />
@@ -266,7 +347,7 @@ export default function Home() {
                         {kit.name}
                       </span>
                       <span className="font-semibold text-peach-deep">
-                        ₹{kit.price.toLocaleString("en-IN")}
+                        <KitPrice kit={kit} />
                       </span>
                     </span>
                   </Link>
@@ -284,6 +365,27 @@ export default function Home() {
             </div>
           </Card>
         </div>
+        {site.christmas && (
+          <>
+            <div className="h-8" aria-hidden="true" />
+            <svg
+              viewBox="0 0 1200 60"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full sm:h-12"
+            >
+              <path
+                d="M0 34 C150 8 300 8 450 30 C600 52 750 14 900 24 C1050 34 1120 20 1200 30 V60 H0 Z"
+                fill="#8f9bc9"
+                opacity="0.55"
+              />
+              <path
+                d="M0 46 C200 28 380 44 560 40 C740 36 900 50 1200 38 V60 H0 Z"
+                fill="#ece4d4"
+              />
+            </svg>
+          </>
+        )}
       </Section>
 
       <Section background="white" id="what-we-offer" className="scroll-mt-28">
@@ -369,11 +471,26 @@ export default function Home() {
 
       <SectionDivider />
 
-      <Section background="sky">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
+      <Section
+        background={site.christmas ? "none" : "sky"}
+        className={
+          site.christmas
+            ? "relative overflow-hidden bg-gradient-to-b from-[#14224d] to-[#0c1738]"
+            : ""
+        }
+      >
+        <h2
+          className={`font-heading text-2xl sm:text-3xl font-semibold ${
+            site.christmas ? "!text-[#fbf3e0]" : "text-ink"
+          }`}
+        >
           Why Exabyte Academy?
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-navy/80">
+        <p
+          className={`mt-3 max-w-2xl text-sm ${
+            site.christmas ? "text-[#f6ead2]/90" : "text-navy/80"
+          }`}
+        >
           We believe the best way to learn technology is by building it. Our
           practical, project-based approach encourages students to explore,
           experiment, and solve real-world problems while developing
@@ -395,23 +512,40 @@ export default function Home() {
             );
           })}
         </div>
+        {site.christmas && <SnowDrift />}
       </Section>
 
       <SectionDivider />
 
       <SectionDivider />
 
-      <Section background="white">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
+      <Section
+        background={site.christmas ? "none" : "white"}
+        className={
+          site.christmas
+            ? "relative overflow-hidden bg-gradient-to-b from-[#14224d] to-[#0c1738]"
+            : ""
+        }
+      >
+        <h2
+          className={`font-heading text-2xl sm:text-3xl font-semibold ${
+            site.christmas ? "!text-[#fbf3e0]" : "text-ink"
+          }`}
+        >
           Testimonials
         </h2>
-        <p className="mt-3 max-w-2xl text-sm text-navy/80">
+        <p
+          className={`mt-3 max-w-2xl text-sm ${
+            site.christmas ? "text-[#f6ead2]/90" : "text-navy/80"
+          }`}
+        >
           Hear from families who&apos;ve been part of the Exabyte Academy
           journey.
         </p>
         <div className="mt-10">
           <TestimonialCarousel items={testimonials} />
         </div>
+        {site.christmas && <SnowDrift />}
       </Section>
 
       <Section
