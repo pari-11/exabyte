@@ -39,11 +39,14 @@ export default function Header() {
                 alt=""
                 className="h-12 w-auto"
               />
-              <span className="flex flex-col leading-tight">
-                <span className="font-heading text-xl font-bold uppercase tracking-wide text-[#0b2560]">
-                  Aur<span className="text-[#f2a31b]">o</span>lynx
-                </span>
-                <span className="text-[10px] font-medium uppercase tracking-widest text-[#0b2560]">
+              <span className="flex flex-col gap-1">
+                {/* The logo's own lettering: navy, with the gold star inside the O. */}
+                <img
+                  src="/images/aurolynx-wordmark.png"
+                  alt="Aurolynx"
+                  className="h-6 w-auto self-start"
+                />
+                <span className="text-[10px] font-medium uppercase tracking-widest text-[#0b1d52]">
                   Explore <span className="text-[#f2a31b]">•</span> Develop{" "}
                   <span className="text-[#f2a31b]">•</span> Evolve
                 </span>

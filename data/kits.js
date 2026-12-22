@@ -6,7 +6,12 @@ export const kits = [
     name: "Electricity Kit",
     description:
       "Discover circuits, switches, polarity and the fundamentals of electricity.",
+    thumb: "/images/electricity/bulb-lit.jpg",
     photos: [
+      {
+        src: "/images/electricity/banner.jpg",
+        alt: "Electricity learning kit and what you can learn with it",
+      },
       {
         src: "/images/electricity/bulb-lit.jpg",
         alt: "Electricity trainer board with the filament bulb glowing",
@@ -28,7 +33,12 @@ export const kits = [
     name: "7 Segment Display Kit",
     description:
       "Wire up a 7 segment display and learn how it lights up numbers.",
+    thumb: "/images/seven-segment/close-up.jpg",
     photos: [
+      {
+        src: "/images/seven-segment/banner.jpg",
+        alt: "7 segment display trainer kit and what you can learn with it",
+      },
       {
         src: "/images/seven-segment/close-up.jpg",
         alt: "Close-up of the 7 segment display trainer board",
@@ -46,7 +56,12 @@ export const kits = [
     name: "Electronics Components Kit",
     description:
       "Get to know electronic components, simple circuits and the building blocks of modern devices.",
+    thumb: "/images/electronics/trainer.jpg",
     photos: [
+      {
+        src: "/images/electronics/banner.jpg",
+        alt: "Passive electronic components trainer kit and what you can learn with it",
+      },
       {
         src: "/images/electronics/trainer.jpg",
         alt: "Passive electronic components trainer board",
@@ -64,7 +79,12 @@ export const kits = [
     name: "Robot Car Kit",
     description:
       "Build a robot car and experiment with motors, wiring and movement.",
+    thumb: "/images/robot-car/top.jpg",
     photos: [
+      {
+        src: "/images/robot-car/banner.jpg",
+        alt: "Robot Car kit with its three operating modes: obstacle detection, run away and follow me",
+      },
       { src: "/images/robot-car/top.jpg", alt: "Robot car seen from above" },
       { src: "/images/robot-car/front.jpg", alt: "Robot car seen from the front corner" },
       { src: "/images/robot-car/side.jpg", alt: "Robot car seen from the side, with the IR sensor at the front" },

@@ -103,8 +103,8 @@ export default function AurolynxAboutPage() {
             >
               <div className="aspect-square overflow-hidden">
                 <img
-                  src={kit.photos[0].src}
-                  alt={kit.photos[0].alt}
+                  src={kit.thumb}
+                  alt={kit.name}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
