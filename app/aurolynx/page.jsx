@@ -1,6 +1,10 @@
+import SnowCap from "@/components/home/SnowCap";
+import SnowDrift from "@/components/home/SnowDrift";
 import Link from "next/link";
 import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
+import { site } from "@/data/site";
+import KitPrice from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kits, kitAudience } from "@/data/kits";
@@ -18,6 +22,8 @@ export const metadata = {
     "Aurolynx — robotics and STEM learning kits that turn scientific concepts into hands-on experiences. From Exabyte Academy.",
 };
 
+const xmas = site.christmas;
+
 export default function AurolynxPage() {
   return (
     <main>
@@ -29,16 +35,20 @@ export default function AurolynxPage() {
           Our Learning Kits
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {kits.map((kit) => (
+          {kits.map((kit, i) => (
             <article
               key={kit.slug}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-peach-line bg-white shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-2 hover:border-peach hover:shadow-xl motion-safe:focus-within:-translate-y-2 focus-within:shadow-xl"
+              className={`group relative flex flex-col rounded-2xl border shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-2 hover:border-peach hover:shadow-xl motion-safe:focus-within:-translate-y-2 focus-within:shadow-xl ${
+                xmas
+                  ? "border-[#2a3a72] bg-gradient-to-b from-[#16275a] to-[#0c1738]"
+                  : "border-peach-line bg-white"
+              }`}
             >
               <Link
                 href={`/aurolynx/${kit.slug}`}
                 className="flex flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
               >
-                <div className="relative aspect-[3/2] overflow-hidden bg-peach-soft">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-t-[calc(1rem-1px)] bg-peach-soft">
                   <img
                     src={(kit.cardImage ?? defaultCardImage).src}
                     alt={(kit.cardImage ?? defaultCardImage).alt}
@@ -51,29 +61,52 @@ export default function AurolynxPage() {
                       className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-focus-within:opacity-100"
                     />
                   )}
+                  {xmas && <SnowCap />}
                 </div>
                 <div className="flex flex-1 items-start justify-between gap-3 p-5">
                   <div>
-                    <span className="font-heading text-sm font-semibold text-peach-deep">
+                    <span
+                      className={`font-heading text-sm font-semibold ${
+                        xmas ? "text-[#ffd166]" : "text-peach-deep"
+                      }`}
+                    >
                       {kit.number}
                     </span>
-                    <h3 className="mt-1 font-heading text-lg font-semibold text-ink group-hover:underline">
+                    <h3
+                      className={`mt-1 font-heading text-lg font-semibold group-hover:underline ${
+                        xmas ? "text-white" : "text-ink"
+                      }`}
+                    >
                       {kit.name}
                     </h3>
-                    <p className="mt-2 text-sm text-navy/80">
+                    <p
+                      className={`mt-2 text-sm ${
+                        xmas ? "text-white/75" : "text-navy/80"
+                      }`}
+                    >
                       {kit.description}
                     </p>
                   </div>
                   <FaChevronRight
                     size={16}
-                    className="shrink-0 text-peach-deep transition-transform duration-300 group-hover:translate-x-1"
+                    className={`shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${
+                      xmas ? "text-[#ffd166]" : "text-peach-deep"
+                    }`}
                     aria-hidden="true"
                   />
                 </div>
               </Link>
-              <div className="flex items-center justify-between gap-3 border-t border-peach-line px-5 py-4">
-                <p className="text-xl font-semibold text-ink">
-                  ₹{kit.price.toLocaleString("en-IN")}
+              <div
+                className={`relative flex items-center justify-between gap-2 border-t px-4 py-4 ${
+                  xmas ? "border-[#2a3a72]" : "border-peach-line"
+                }`}
+              >
+                <p
+                  className={`text-lg font-semibold ${
+                    xmas ? "text-white" : "text-ink"
+                  }`}
+                >
+                  <KitPrice kit={kit} onDark={xmas} />
                 </p>
                 <OrderButton kit={kit} label="Order" compact />
               </div>
@@ -84,17 +117,33 @@ export default function AurolynxPage() {
 
       <SectionDivider variant="aurolynx" />
 
-      <Section background="none" className="bg-peach-soft">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
+      <Section
+        background="none"
+        className={`relative overflow-hidden ${
+          xmas ? "bg-gradient-to-b from-[#7a1c26] to-[#5e141d]" : "bg-peach-soft"
+        }`}
+      >
+        <h2
+          className={`font-heading text-2xl sm:text-3xl font-semibold ${
+            xmas ? "!text-[#fbf3e0]" : "text-ink"
+          }`}
+        >
           Learn by doing. Build by exploring.
         </h2>
-        <p className="mt-3 max-w-2xl text-navy/80">
+        <p
+          className={`mt-3 max-w-2xl ${xmas ? "text-[#f6ead2]/90" : "text-navy/80"}`}
+        >
           Build curiosity, logical thinking, problem-solving and
           creativity — one experiment at a time.
         </p>
-        <p className="mt-6 text-sm font-medium uppercase text-rose">
+        <p
+          className={`mt-6 text-sm font-medium uppercase ${
+            xmas ? "text-[#f2c66d]" : "text-rose"
+          }`}
+        >
           For {kitAudience.join(" · ")}
         </p>
+        {xmas && <SnowDrift />}
       </Section>
     </main>
   );

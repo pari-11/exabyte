@@ -6,6 +6,7 @@ export const kits = [
       alt: "Electricity Kit box open, showing the trainer board with bulb and LED",
     },
     price: 600,
+    salePrice: 559,
     number: "01",
     name: "Electricity Kit",
     description:
@@ -37,6 +38,7 @@ export const kits = [
       alt: "7 Segment Display Kit box open, showing the trainer board",
     },
     price: 600,
+    salePrice: 559,
     number: "02",
     name: "7 Segment Display Kit",
     description:
@@ -64,6 +66,7 @@ export const kits = [
       alt: "Electronics Components Kit box open, showing the passive components trainer board",
     },
     price: 1450,
+    salePrice: 1259,
     number: "03",
     name: "Electronics Components Kit",
     description:
@@ -91,6 +94,7 @@ export const kits = [
       alt: "Robot Car Kit box open, showing the car, wheels and battery holder",
     },
     price: 900,
+    salePrice: 759,
     number: "04",
     name: "Robot Car Kit",
     description:

@@ -1,4 +1,5 @@
 import { FaWhatsapp } from "react-icons/fa";
+import { kitPrice } from "@/components/ui/KitPrice";
 
 // Kits are sold on order: the button opens a WhatsApp chat with the message
 // already typed, and payment is arranged there.
@@ -10,7 +11,7 @@ export default function OrderButton({
   label = "Contact us to place an order",
   compact = false,
 }) {
-  const message = `Hi, I want to place an order for the ${kit.name}.`;
+  const message = `Hi, I want to place an order for the ${kit.name} (₹${kitPrice(kit).toLocaleString("en-IN")}).`;
 
   return (
     <a

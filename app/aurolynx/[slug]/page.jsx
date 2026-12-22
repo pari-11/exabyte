@@ -2,6 +2,7 @@ import Link from "next/link";
 import Section from "@/components/ui/Section";
 import KitGuide from "@/components/ui/KitGuide";
 import ProductGallery from "@/components/ui/ProductGallery";
+import KitPrice from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import { kits, kitAudience } from "@/data/kits";
 import { kitGuides } from "@/data/kitGuides";
@@ -47,7 +48,7 @@ export default async function KitPage({ params }) {
               {kit.name}
             </h1>
             <p className="mt-3 text-3xl font-semibold text-ink">
-              ₹{kit.price.toLocaleString("en-IN")}
+              <KitPrice kit={kit} />
             </p>
             <OrderButton kit={kit} className="mt-4 w-full sm:w-auto" />
             <p className="mt-2 text-sm text-navy/60">

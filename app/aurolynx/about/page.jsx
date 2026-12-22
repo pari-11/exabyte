@@ -19,6 +19,7 @@ import Section from "@/components/ui/Section";
 import Button from "@/components/ui/Button";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kitAudience } from "@/data/kits";
+import { site } from "@/data/site";
 
 export const metadata = {
   title: "About | Aurolynx",
@@ -72,6 +73,7 @@ const orderSteps = [
 const heading = "font-heading text-2xl sm:text-3xl font-semibold text-ink";
 
 export default function AurolynxAboutPage() {
+  const xmas = site.christmas;
   return (
     <main>
       {/* Same teal banner as the homepage's kits slide: the picture sits on the
@@ -111,9 +113,24 @@ export default function AurolynxAboutPage() {
         </div>
       </Section>
 
-      <Section background="mist" className="overflow-hidden">
-        <h2 className={heading}>Topics you will explore</h2>
-        <p className="mt-3 max-w-2xl text-navy/80">
+      <Section
+        background={site.christmas ? "none" : "mist"}
+        className={`overflow-hidden ${
+          site.christmas
+            ? "relative bg-gradient-to-b from-[#14224d] to-[#0c1738]"
+            : ""
+        }`}
+      >
+        <h2
+          className={`${heading} relative ${site.christmas ? "!text-[#fbf3e0]" : ""}`}
+        >
+          Topics you will explore
+        </h2>
+        <p
+          className={`relative mt-3 max-w-2xl ${
+            site.christmas ? "text-[#f6ead2]/85" : "text-navy/80"
+          }`}
+        >
           Hands-on experiments that build real understanding of electricity,
           electronics and robotics, one idea at a time.
         </p>
@@ -164,38 +181,70 @@ export default function AurolynxAboutPage() {
               key={title}
               className={`relative ${["md:mt-20", "md:mt-10", "md:mt-0"][i]}`}
             >
-              <div className="group relative overflow-hidden rounded-2xl border border-peach-line bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div
+                className={`group relative overflow-hidden rounded-2xl border p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
+                  xmas
+                    ? "border-[#b8404b] bg-gradient-to-b from-[#a82a35] to-[#84202a]"
+                    : "border-peach-line bg-white"
+                }`}
+              >
                 <span
-                  className="pointer-events-none absolute -right-2 -top-4 select-none font-heading text-8xl font-bold text-peach-soft"
+                  className={`pointer-events-none absolute -right-2 -top-4 select-none font-heading text-8xl font-bold ${xmas ? "text-white/15" : "text-peach-soft"}`}
                   aria-hidden="true"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#0b2560] text-[#ffc55c] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                <span
+                  className={`relative flex h-16 w-16 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${
+                    xmas ? "bg-[#fbf3e0] text-[#a02631]" : "bg-[#0b2560] text-[#ffc55c]"
+                  }`}
+                >
                   <Icon size={26} aria-hidden="true" />
                 </span>
-                <p className="relative mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-peach-deep">
+                <p
+                  className={`relative mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest ${
+                    xmas ? "text-[#ffd166]" : "text-peach-deep"
+                  }`}
+                >
                   Step {i + 1}
                   <span className="flex gap-1" aria-hidden="true">
                     {steps.map((_, n) => (
                       <span
                         key={n}
                         className={`h-1.5 w-5 rounded-full ${
-                          n <= i ? "bg-peach-deep" : "bg-peach-line"
+                          n <= i
+                            ? xmas
+                              ? "bg-[#ffd166]"
+                              : "bg-peach-deep"
+                            : xmas
+                              ? "bg-white/30"
+                              : "bg-peach-line"
                         }`}
                       />
                     ))}
                   </span>
                 </p>
-                <h3 className="relative mt-2 font-heading text-2xl font-semibold text-ink">
+                <h3
+                  className={`relative mt-2 font-heading text-2xl font-semibold ${
+                    xmas ? "text-white" : "text-ink"
+                  }`}
+                >
                   {title}
                 </h3>
-                <p className="relative mt-2 text-sm text-navy/80">{description}</p>
+                <p
+                  className={`relative mt-2 text-sm ${
+                    xmas ? "text-white/85" : "text-navy/80"
+                  }`}
+                >
+                  {description}
+                </p>
                 <ul className="relative mt-4 flex flex-wrap gap-2">
                   {chips.map((chip) => (
                     <li
                       key={chip}
-                      className="rounded-full bg-peach-soft px-3 py-1 text-xs font-medium text-ink"
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        xmas ? "bg-white/15 text-white" : "bg-peach-soft text-ink"
+                      }`}
                     >
                       {chip}
                     </li>
