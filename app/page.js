@@ -88,7 +88,7 @@ const featureBlocks = [
       "A detailed learning guide with every kit",
       "Experiments designed for easy use at home",
     ],
-    href: "/aurolynx#kits",
+    href: "/aurolynx/kits",
     image: {
       src: "/images/aurolynx-kits-box.jpg",
       alt: "Aurolynx Robotics & STEM Learning Kit boxes with a trainer board and a robot car",
@@ -356,7 +356,7 @@ export default function Home() {
             </ul>
 
             <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-8">
-              <Button href="/aurolynx#kits" variant="peach">
+              <Button href="/aurolynx/kits" variant="peach">
                 Shop the Kits →
               </Button>
               <Button href="/aurolynx" variant="secondary">
@@ -562,7 +562,7 @@ export default function Home() {
           <Button href="/courses" variant="secondary">
             I want to join classes
           </Button>
-          <Button href="/aurolynx#kits" variant="secondary">
+          <Button href="/aurolynx/kits" variant="secondary">
             I want to buy learning kits
           </Button>
         </div>

@@ -78,7 +78,7 @@ export default function HomeHero() {
             </span>
           </Link>
           <Link
-            href="/aurolynx#kits"
+            href="/aurolynx/kits"
             className="group flex w-[calc(50%-0.5rem)] flex-col justify-between gap-2 rounded-2xl bg-white p-3 text-left shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-44"
           >
             <span className="flex items-start justify-between">
