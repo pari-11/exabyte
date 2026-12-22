@@ -1,11 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 import { useEnquiryModal } from "@/components/enquiry/EnquiryModalProvider";
 import { DEMO_TYPE } from "@/lib/enquiryTypes";
+
+const ring =
+  "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+
+// Every link looks the same: plain text, underlined when active. Only the
+// Aurolynx link is tinted rose, to mark the kits side of the business.
+function linkClasses(link, active, isAurolynx, mobile) {
+  const base = `inline-block whitespace-nowrap rounded-sm font-body underline-offset-4 hover:text-primary ${ring}`;
+  const motion = mobile
+    ? " self-start"
+    : " transition-transform duration-150 hover:-translate-y-0.5";
+  const color = link.tone === "peach" && !isAurolynx ? "text-rose" : "text-navy";
+  return `${base}${motion} ${
+    active
+      ? `underline decoration-2 ${link.tone === "peach" ? "text-rose" : "text-primary"}`
+      : `no-underline ${color}`
+  }`;
+}
 
 function isLinkActive(pathname, href) {
   const path = pathname.replace(/(.)\/$/, "$1"); // drop a trailing slash
@@ -22,11 +40,21 @@ export default function Header() {
   const { open } = useEnquiryModal();
   const pathname = usePathname();
   const isAurolynx = pathname.startsWith("/aurolynx");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const showDemo = !isAurolynx;
   const navLinks = isAurolynx ? site.aurolynxNavLinks : site.navLinks;
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-line">
+    <header className={`sticky top-0 z-50 bg-white border-b border-line transition-shadow duration-200 ${
+        scrolled ? "shadow-md" : ""
+      }`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between h-20">
         <Link
           href={isAurolynx ? "/aurolynx" : "/"}
@@ -62,7 +90,7 @@ export default function Header() {
           )}
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => {
             const active = isLinkActive(pathname, link.href);
             return (
@@ -70,11 +98,7 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-block rounded-sm font-body underline-offset-4 transition-transform duration-150 hover:-translate-y-0.5 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                  active
-                    ? `underline decoration-2 ${link.tone === "peach" ? "text-rose" : "text-primary"}`
-                    : `no-underline ${link.tone === "peach" && !isAurolynx ? "text-rose" : "text-navy"}`
-                }`}
+                className={linkClasses(link, active, isAurolynx, false)}
               >
                 {link.label}
               </Link>
@@ -88,7 +112,7 @@ export default function Header() {
             onClick={() => open({ format: DEMO_TYPE })}
             className="rounded-md bg-primary px-5 py-2.5 font-body text-sm font-medium text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            Book a Free Demo
+            Enquire Now
           </button>
         </div>
 
@@ -131,11 +155,7 @@ export default function Header() {
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={active ? "page" : undefined}
-                className={`inline-block self-start rounded-sm font-body underline-offset-4 hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                  active
-                    ? `underline decoration-2 ${link.tone === "peach" ? "text-rose" : "text-primary"}`
-                    : `no-underline ${link.tone === "peach" && !isAurolynx ? "text-rose" : "text-navy"}`
-                }`}
+                className={linkClasses(link, active, isAurolynx, true)}
               >
                 {link.label}
               </Link>
@@ -150,9 +170,17 @@ export default function Header() {
               }}
               className="rounded-md bg-primary px-5 py-2.5 font-body text-sm font-medium text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
-              Book a Free Demo
+              Enquire Now
             </button>
           )}
+          <a
+            href={site.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`rounded-md border border-line px-5 py-2.5 text-center font-body text-sm font-medium text-navy hover:bg-sky ${ring}`}
+          >
+            Chat on WhatsApp
+          </a>
         </div>
       )}
     </header>

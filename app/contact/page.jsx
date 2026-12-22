@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 export const metadata = {
   title: "Contact | Exabyte Academy",
   description:
-    "Get in touch with Exabyte Academy — send a course enquiry or find our phone and email.",
+    "Get in touch with Exabyte Academy — send a class enquiry or find our phone and email.",
 };
 
 export default function ContactPage() {
@@ -22,7 +22,7 @@ export default function ContactPage() {
             Get in touch
           </h1>
           <p className="mt-4 max-w-xl text-white/90">
-            Have a question about our courses? Send us an enquiry and
+            Have a question about our classes? Send us an enquiry and
             we&apos;ll get back to you.
           </p>
         </div>
@@ -35,12 +35,19 @@ export default function ContactPage() {
               <FaPhone size={18} className="text-primary mt-1" aria-hidden="true" />
               <div>
                 <p className="text-xs font-medium text-navy/60">Phone</p>
-                <a
-                  href={`tel:${site.phone.replace(/\s+/g, "")}`}
-                  className="text-sm text-ink hover:text-primary"
-                >
-                  {site.phone}
-                </a>
+                <p className="text-sm text-ink">
+                  {site.footerPhones.map((phone, i) => (
+                    <span key={phone}>
+                      {i > 0 && " / "}
+                      <a
+                        href={`tel:${phone.replace(/\s+/g, "")}`}
+                        className="hover:text-primary"
+                      >
+                        {phone}
+                      </a>
+                    </span>
+                  ))}
+                </p>
               </div>
             </Card>
 

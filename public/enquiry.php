@@ -184,13 +184,6 @@ function validate_enquiry(array $data, array $meta)
     if ($type === 'community-learning') {
         $requireText('organizationName', 'Organization / society / school name', 2);
 
-        $groupType = str($data, 'groupType');
-        if ($groupType === '') {
-            $errors['groupType'] = 'Please select a group type.';
-        } elseif (!in_array($groupType, values_of($meta['options']['groupType']), true)) {
-            $errors['groupType'] = 'Please select a valid group type.';
-        }
-
         $participants = str($data, 'participants');
         if ($participants === '') {
             $errors['participants'] = 'Number of participants is required.';
@@ -202,21 +195,16 @@ function validate_enquiry(array $data, array $meta)
         $requireText('city', 'City');
         $requireText('venueAddress', 'Venue address');
     } elseif ($type === 'academy-classroom') {
+        $requireText('guardianName', 'Parent/guardian name');
         $requireText('studentAge', 'Student age');
-
-        if (str($data, 'visitDate') === '') {
-            $errors['visitDate'] = 'Preferred visit date is required.';
-        }
-        if (str($data, 'visitTimeSlot') === '') {
-            $errors['visitTimeSlot'] = 'Preferred time is required.';
-        }
     } elseif ($type === 'personal-mentoring') {
         $requireText('studentAge', 'Student age');
         $requireText('city', 'City');
+        $requireText('locality', 'Area / locality');
     }
 
     $course = str($data, 'course');
-    $courseRequired = $type !== 'academy-classroom';
+    $courseRequired = $type !== 'academy-classroom' && $type !== 'community-learning';
     if ($courseRequired && $course === '') {
         $errors['course'] = 'Please select a course.';
     } elseif ($course !== '') {
@@ -288,7 +276,7 @@ function build_summary_rows(array $data, array $meta)
         $add('Organization / society / school', str($data, 'organizationName'));
         $add('Contact person', str($data, 'contactPerson'));
     } else {
-        $add($type === 'academy-classroom' ? 'Visitor name' : 'Student name', str($data, 'fullName'));
+        $add('Student name', str($data, 'fullName'));
         $add('Parent/guardian name', str($data, 'guardianName'));
     }
 
@@ -304,8 +292,6 @@ function build_summary_rows(array $data, array $meta)
         $add('Venue address', str($data, 'venueAddress'));
     } elseif ($type === 'academy-classroom') {
         $add('Student age', str($data, 'studentAge'));
-        $add('School / college', str($data, 'schoolName'));
-        $add('Grade / year', str($data, 'grade'));
     } else {
         $add('Student age', str($data, 'studentAge'));
         $add('School / college name', str($data, 'schoolName'));

@@ -1,6 +1,10 @@
 export const kits = [
   {
     slug: "electricity",
+    cardHoverImage: {
+      src: "/images/aurolynx-cards/electricity.jpg",
+      alt: "Electricity Kit box open, showing the trainer board with bulb and LED",
+    },
     price: 600,
     number: "01",
     name: "Electricity Kit",
@@ -28,6 +32,10 @@ export const kits = [
   },
   {
     slug: "seven-segment-display",
+    cardHoverImage: {
+      src: "/images/aurolynx-cards/seven-segment-display.jpg",
+      alt: "7 Segment Display Kit box open, showing the trainer board",
+    },
     price: 600,
     number: "02",
     name: "7 Segment Display Kit",
@@ -51,6 +59,10 @@ export const kits = [
   },
   {
     slug: "electronics-components",
+    cardHoverImage: {
+      src: "/images/aurolynx-cards/electronics-components.jpg",
+      alt: "Electronics Components Kit box open, showing the passive components trainer board",
+    },
     price: 1450,
     number: "03",
     name: "Electronics Components Kit",
@@ -74,6 +86,10 @@ export const kits = [
   },
   {
     slug: "robot-car",
+    cardHoverImage: {
+      src: "/images/aurolynx-cards/robot-car.jpg",
+      alt: "Robot Car Kit box open, showing the car, wheels and battery holder",
+    },
     price: 900,
     number: "04",
     name: "Robot Car Kit",

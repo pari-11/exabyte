@@ -1,10 +1,16 @@
 import Link from "next/link";
 import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
-import Card from "@/components/ui/Card";
 import OrderButton from "@/components/ui/OrderButton";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kits, kitAudience } from "@/data/kits";
+
+// Every card shows the closed Aurolynx box. A kit with `cardHoverImage` in
+// data/kits.js fades to that picture on hover (or keyboard focus).
+const defaultCardImage = {
+  src: "/images/aurolynx-box.jpg",
+  alt: "Aurolynx Robotics & STEM Learning Kit box",
+};
 
 export const metadata = {
   title: "Aurolynx Robotics & STEM Learning Kits | Exabyte Academy",
@@ -15,34 +21,6 @@ export const metadata = {
 export default function AurolynxPage() {
   return (
     <main>
-      <Section
-        background="none"
-        className="aurolynx-hero overflow-hidden text-white"
-      >
-        <div className="relative z-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
-              Aurolynx — Robotics &amp; STEM Learning Kits
-            </h1>
-            <p className="mt-4 max-w-xl text-white/90">
-              Turning scientific concepts into hands-on experiences. Make
-              science tangible with practical learning kits that help students
-              discover electricity, electronics and robotics through experiments
-              and real-world activities.
-            </p>
-          </div>
-          <div className="w-64 shrink-0 self-center rounded-2xl bg-white p-3 shadow-lg lg:w-80">
-            <img
-              src="/images/aurolynx-logo.png"
-              alt="Aurolynx: tech innovators, shaping future minds. Explore, develop, evolve."
-              width={700}
-              height={541}
-              className="h-auto w-full"
-            />
-          </div>
-        </div>
-      </Section>
-
       <Section background="white" id="kits" className="scroll-mt-20">
         <p className="text-sm font-medium uppercase text-rose">
           Explore. Experiment. Innovate.
@@ -50,33 +28,56 @@ export default function AurolynxPage() {
         <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
           Our Learning Kits
         </h2>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kits.map((kit) => (
-            <Card key={kit.slug} className="flex flex-col border-peach-line">
+            <article
+              key={kit.slug}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-peach-line bg-white shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-2 hover:border-peach hover:shadow-xl motion-safe:focus-within:-translate-y-2 focus-within:shadow-xl"
+            >
               <Link
                 href={`/aurolynx/${kit.slug}`}
-                className="group flex flex-1 items-center justify-between gap-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="flex flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
               >
-                <div>
-                  <span className="font-heading text-sm font-semibold text-peach-deep">
-                    {kit.number}
-                  </span>
-                  <h3 className="mt-1 font-heading text-xl font-semibold text-ink group-hover:underline">
-                    {kit.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-navy/80">{kit.description}</p>
-                  <p className="mt-3 text-lg font-semibold text-ink">
-                    ₹{kit.price.toLocaleString("en-IN")}
-                  </p>
+                <div className="relative aspect-[3/2] overflow-hidden bg-peach-soft">
+                  <img
+                    src={(kit.cardImage ?? defaultCardImage).src}
+                    alt={(kit.cardImage ?? defaultCardImage).alt}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  {kit.cardHoverImage && (
+                    <img
+                      src={kit.cardHoverImage.src}
+                      alt={kit.cardHoverImage.alt}
+                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-focus-within:opacity-100"
+                    />
+                  )}
                 </div>
-                <FaChevronRight
-                  size={16}
-                  className="shrink-0 text-peach-deep"
-                  aria-hidden="true"
-                />
+                <div className="flex flex-1 items-start justify-between gap-3 p-5">
+                  <div>
+                    <span className="font-heading text-sm font-semibold text-peach-deep">
+                      {kit.number}
+                    </span>
+                    <h3 className="mt-1 font-heading text-lg font-semibold text-ink group-hover:underline">
+                      {kit.name}
+                    </h3>
+                    <p className="mt-2 text-sm text-navy/80">
+                      {kit.description}
+                    </p>
+                  </div>
+                  <FaChevronRight
+                    size={16}
+                    className="shrink-0 text-peach-deep transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </div>
               </Link>
-              <OrderButton kit={kit} className="mt-4" />
-            </Card>
+              <div className="flex items-center justify-between gap-3 border-t border-peach-line px-5 py-4">
+                <p className="text-xl font-semibold text-ink">
+                  ₹{kit.price.toLocaleString("en-IN")}
+                </p>
+                <OrderButton kit={kit} label="Order" compact />
+              </div>
+            </article>
           ))}
         </div>
       </Section>

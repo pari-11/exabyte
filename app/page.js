@@ -1,18 +1,18 @@
+import CountUp from "@/components/ui/CountUp";
 import Link from "next/link";
-import { FaRobot, FaBrain, FaPen, FaCheckCircle, FaUsers, FaChalkboardTeacher } from "react-icons/fa";
+import { FaRobot, FaCheckCircle, FaUsers, FaChalkboardTeacher, FaTools, FaBullhorn, FaGraduationCap, FaAward } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
+import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
+import { DEMO_TYPE } from "@/lib/enquiryTypes";
 import SectionDivider from "@/components/ui/SectionDivider";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
-import { courses, formats } from "@/data/courses";
+import HomeHero from "@/components/home/HomeHero";
+import { formats } from "@/data/courses";
+import { site } from "@/data/site";
+import { kits } from "@/data/kits";
 import { testimonials } from "@/data/testimonials";
-
-const courseIcons = {
-  robotics: FaRobot,
-  ai: FaBrain,
-  writing: FaPen,
-};
 
 const reasons = [
   {
@@ -28,108 +28,340 @@ const reasons = [
   {
     icon: FaCheckCircle,
     title: "Proven curriculum",
-    description: "Structured, project-based courses that build real, demonstrable skills.",
+    description: "Structured, project-based classes that build real, demonstrable skills.",
   },
 ];
 
-const whyCourseHighlights = [
+const courseKeywords = [
+  "Electronics",
+  "Circuits",
+  "Arduino",
+  "Mechanics",
+  "Sensors & Motors",
+  "AI & Robotics",
+  "Hands-on Projects",
+];
+
+const statIcons = [FaBullhorn, FaGraduationCap, FaAward];
+
+// The three "what is what" blocks. `panel` is the coloured visual on the
+// other side of the text; the camp panel is waiting for a real photo.
+const featureBlocks = [
   {
+    eyebrow: "Learn with a mentor",
+    title: "Hands-on classes that build real robotics skills",
+    text: "Kids learn robotics from the ground up through practical activities and projects, guided by experienced mentors.",
+    bullets: [
+      "Electricity and electronics fundamentals",
+      "Practical workshop skills and hands-on activities",
+      "Programming and microcontrollers",
+      "Mechanics and how machines move",
+      "AI in robotics and real-world applications",
+      "Real projects built from start to finish",
+    ],
+    href: "/courses/robotics/",
+    cta: "Explore syllabus",
+    icon: FaChalkboardTeacher,
+    tone: "blue",
+    image: {
+      src: "/images/classes-mentor.jpg",
+      alt: "An Exabyte mentor showing two students how a circuit works during a class",
+      // The photo is a tall portrait, so it is cropped to a wider frame
+      // that keeps the faces and hands in view.
+      crop: true,
+    },
+  },
+  {
+    eyebrow: "Build at home",
+    title: "Original learning kits, designed in-house",
+    text: "Aurolynx kits are conceived and developed by our own robotics educators, so each one is purpose-built for learning and exclusive to Aurolynx.",
+    bullets: [
+      "Exclusive, in-house designs",
+      "A detailed learning guide with every kit",
+      "Experiments designed for easy use at home",
+    ],
+    href: "/aurolynx#kits",
+    image: {
+      src: "/images/aurolynx-kits-box.jpg",
+      alt: "Aurolynx Robotics & STEM Learning Kit boxes with a trainer board and a robot car",
+    },
+    cta: "Shop the kits",
     icon: FaRobot,
-    title: "Robotics",
-    description:
-      "Students learn electronics, mechanics, Arduino programming, sensors, and automation by building real robots — turning ideas into working projects.",
+    tone: "peach",
   },
   {
-    icon: FaBrain,
-    title: "Artificial Intelligence",
-    description:
-      "Students explore machine learning, computer vision, and modern AI tools, discovering how AI powers today's world in an engaging, age-appropriate way.",
-  },
-  {
-    icon: FaPen,
-    title: "Technical Writing",
-    description:
-      "Students learn to organize ideas, write clear documentation, and communicate technical information effectively using industry-standard practices.",
+    eyebrow: "Robotics Summer Camp",
+    title: "A summer of robots, games and new friends",
+    text: "Robotics camp where learning feels like play. Fun games, team challenges and hands-on builds make the holidays one to remember.",
+    bullets: [
+      "Fun games and challenges that make learning feel like play",
+      "Building and creating together with new friends",
+      "Hands-on activities with electronics, robots and more",
+      "Friendly mentors who keep every day exciting",
+    ],
+    href: "/robotics-summer-camp",
+    cta: "See the camp",
+    icon: FaTools,
+    tone: "blue",
+    image: {
+      src: "/images/summer-camp-group.jpg",
+      alt: "Children and mentors at Exabyte's Robotics Summer Camp, holding the robots and circuits they built",
+    },
   },
 ];
+
+const panelTones = {
+  blue: { panel: "bg-sky", circle: "bg-white text-primary", link: "text-primary" },
+  peach: { panel: "bg-peach-soft", circle: "bg-white text-peach-deep", link: "text-peach-deep" },
+};
 
 export const metadata = {
   title: "Exabyte Academy | Learn. Build. Innovate.",
   description:
-    "Exabyte Academy helps students build strong foundations in Robotics, Artificial Intelligence, and Technical Writing through personal mentoring, community learning, and academy classroom formats.",
+    "Exabyte Academy helps students build strong foundations in Robotics and STEM through personal mentoring, community learning, and academy classroom formats.",
 };
 
 export default function Home() {
   return (
     <main>
-      <Section
-        background="none"
-        className="hero-gradient overflow-hidden text-white"
-      >
-        <div className="relative z-10">
-          <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
-            Turn curiosity into real-world skills
-          </h1>
-          <p className="mt-4 max-w-xl text-white/90">
-            Exabyte Academy helps students build strong foundations in
-            Robotics, Artificial Intelligence, and Technical Writing —
-            taught the way that fits them best.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Button href="/courses" variant="secondary">
-              Explore Courses
-            </Button>
-            <Button href="/contact" variant="secondary">
-              Book a Free Demo
-            </Button>
-          </div>
+      <HomeHero />
+
+      <section className="relative z-10 flow-root bg-mist px-4 pb-4 sm:px-6">
+        <dl className="relative -mt-6 mx-auto grid max-w-4xl grid-cols-3 gap-3 sm:gap-6">
+          {site.homeStats.map((stat, i) => {
+            const Icon = statIcons[i % statIcons.length];
+            return (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center rounded-2xl border border-line bg-white px-2 py-5 text-center shadow-lg sm:px-6 sm:py-7"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sky text-primary sm:h-12 sm:w-12">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
+                <dt className="mt-3 bg-gradient-to-r from-primary to-accent bg-clip-text font-heading text-3xl font-semibold text-transparent sm:text-4xl">
+                  <CountUp value={stat.value} />
+                </dt>
+                <dd className="mt-1 text-xs font-medium uppercase tracking-wide text-navy/70 sm:text-sm">
+                  {stat.label}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+
+      <Section background="mist" id="ways" className="scroll-mt-20">
+        <p className="text-sm font-medium uppercase text-primary">
+          One goal, two ways in
+        </p>
+        <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
+          Two ways to start
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm text-navy/80">
+          Same team, same hands-on approach. Learn with a mentor by your
+          side, or on your own with a kit in your hands.
+        </p>
+
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="flex h-full flex-col border-t-4 border-t-primary p-8">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-sky text-primary">
+                <FaChalkboardTeacher size={22} aria-hidden="true" />
+              </span>
+              <p className="text-sm font-medium uppercase text-primary">
+                With a mentor
+              </p>
+            </div>
+            <h3 className="mt-4 font-heading text-2xl font-semibold text-ink">
+              Learn with Exabyte Academy
+            </h3>
+            <p className="mt-2 text-sm text-navy/80">
+              Structured, project-based classes where students build real
+              things with guidance from experienced mentors.
+            </p>
+
+            <p className="mt-6 text-xs font-medium uppercase text-navy/60">
+              Class content
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {courseKeywords.map((keyword) => (
+                <li
+                  key={keyword}
+                  className="rounded-full bg-sky px-3 py-1 text-sm font-medium text-ink"
+                >
+                  {keyword}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-5 text-xs font-medium uppercase text-navy/60">
+              Pick a format
+            </p>
+            <ul className="mt-3 space-y-3">
+              {formats.map((format) => (
+                <li key={format.slug}>
+                  <Link
+                    href={`/courses#${format.slug}`}
+                    className="group flex items-stretch overflow-hidden rounded-lg border border-line focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <img
+                      src={format.image}
+                      alt=""
+                      className="aspect-[5/3] w-32 sm:w-40 shrink-0 object-cover"
+                    />
+                    <span className="flex flex-1 flex-col justify-center gap-1 bg-sky px-4 py-3">
+                      <span className="font-medium text-ink group-hover:underline">
+                        {format.name}
+                      </span>
+                      <span className="text-sm text-navy/80">
+                        {format.tagline}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-8">
+              <Button href="/courses" variant="primary">
+                Explore Classes
+              </Button>
+              <EnquiryTriggerButton format={DEMO_TYPE} variant="secondary">
+                Enquire Now
+              </EnquiryTriggerButton>
+            </div>
+          </Card>
+
+          <Card className="flex h-full flex-col border-peach-line border-t-4 border-t-peach p-8">
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-peach-soft text-peach-deep">
+                <FaRobot size={22} aria-hidden="true" />
+              </span>
+              <p className="text-sm font-medium uppercase text-rose">
+                At home, hands-on
+              </p>
+            </div>
+            <h3 className="mt-4 font-heading text-2xl font-semibold text-ink">
+              Build with Aurolynx kits
+            </h3>
+            <p className="mt-2 text-sm text-navy/80">
+              Learning kits that turn electricity, electronics and robotics
+              into experiments, made by the team that teaches robotics.
+            </p>
+
+            <ul className="mt-6 grid grid-cols-2 gap-3">
+              {kits.map((kit) => (
+                <li key={kit.slug}>
+                  <Link
+                    href={`/aurolynx/${kit.slug}`}
+                    className="group flex h-full flex-col overflow-hidden rounded-lg border border-peach-line focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  >
+                    <img
+                      src={kit.photos[0].src}
+                      alt={kit.photos[0].alt}
+                      className="aspect-[3/2] w-full object-cover"
+                    />
+                    <span className="flex flex-1 flex-col justify-between gap-1 bg-peach-soft px-3 py-2 text-sm">
+                      <span className="font-medium text-ink group-hover:underline">
+                        {kit.name}
+                      </span>
+                      <span className="font-semibold text-peach-deep">
+                        ₹{kit.price.toLocaleString("en-IN")}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-auto flex flex-col sm:flex-row gap-3 pt-8">
+              <Button href="/aurolynx#kits" variant="peach">
+                Shop the Kits →
+              </Button>
+              <Button href="/aurolynx" variant="secondary">
+                About Aurolynx
+              </Button>
+            </div>
+          </Card>
         </div>
       </Section>
 
-      <section className="aurolynx-photo bg-peach-soft border-y border-peach-line">
-        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
-          <div className="flex-1">
-            <p className="text-xs font-medium uppercase text-rose">
-              Have a peek at our learning kits
-            </p>
-            <h2 className="mt-1 font-heading text-xl sm:text-2xl font-semibold text-ink">
-              From First Idea to First Creation
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm text-navy/80">
-              Robotics kits for kids, from the team that teaches robotics.
-            </p>
-          </div>
-          <Button href="/aurolynx" variant="peach">
-            Explore Aurolynx →
-          </Button>
-        </div>
-      </section>
-
-      <Section background="white">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
-          Our Courses
+      <Section background="white" id="what-we-offer" className="scroll-mt-28">
+        <p className="text-sm font-medium uppercase text-primary">
+          What we offer
+        </p>
+        <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
+          Everything your child needs to learn robotics and STEM
         </h2>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {courses.map((course) => {
-            const Icon = courseIcons[course.icon];
+        <div className="mt-14 space-y-20">
+          {featureBlocks.map((block, i) => {
+            const tone = panelTones[block.tone];
+            const Icon = block.icon;
             return (
-              <Card key={course.slug} className="h-full flex flex-col">
-                {Icon && (
-                  <Icon size={28} className="text-primary" aria-hidden="true" />
+              <div
+                key={block.eyebrow}
+                className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14"
+              >
+                <div className={i % 2 === 1 ? "md:order-2" : ""}>
+                  <p className={`text-sm font-medium uppercase ${tone.link}`}>
+                    {block.eyebrow}
+                  </p>
+                  <h3 className="mt-2 font-heading text-xl sm:text-2xl font-semibold text-ink">
+                    {block.title}
+                  </h3>
+                  <p className="mt-3 text-navy/80">{block.text}</p>
+                  {block.bullets.length > 0 && (
+                    <ul className="mt-4 space-y-2 text-sm text-navy/80">
+                      {block.bullets.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-2">
+                          <FaCheckCircle
+                            size={14}
+                            className={`mt-1 shrink-0 ${tone.link}`}
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <Link
+                    href={block.href}
+                    className={`mt-6 inline-flex items-center rounded-sm text-sm font-semibold underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${tone.link}`}
+                  >
+                    {block.cta} →
+                  </Link>
+                </div>
+                {block.image ? (
+                  <div
+                    className={`overflow-hidden rounded-3xl shadow-md ${
+                      i % 2 === 1 ? "md:order-1" : ""
+                    }`}
+                  >
+                    <img
+                      src={block.image.src}
+                      alt={block.image.alt}
+                      className={
+                        block.image.crop
+                          ? "aspect-[4/3] w-full object-cover object-[center_45%]"
+                          : "h-auto w-full"
+                      }
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`flex min-h-[260px] items-center justify-center rounded-3xl ${tone.panel} ${
+                      i % 2 === 1 ? "md:order-1" : ""
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <span
+                      className={`flex h-24 w-24 items-center justify-center rounded-full shadow-sm ${tone.circle}`}
+                    >
+                      <Icon size={40} />
+                    </span>
+                  </div>
                 )}
-                <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
-                  {course.name}
-                </h3>
-                <p className="mt-2 text-sm text-navy/80 flex-1">
-                  {course.description}
-                </p>
-                <Link
-                  href="/courses"
-                  className="sweep-link mt-4 inline-flex items-center text-sm font-medium rounded-sm transition-transform duration-150 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  Know More →
-                </Link>
-              </Card>
+              </div>
             );
           })}
         </div>
@@ -163,62 +395,13 @@ export default function Home() {
             );
           })}
         </div>
-
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {whyCourseHighlights.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Card key={item.title}>
-                <Icon size={28} className="text-primary" aria-hidden="true" />
-                <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-navy/80">{item.description}</p>
-              </Card>
-            );
-          })}
-        </div>
       </Section>
+
+      <SectionDivider />
 
       <SectionDivider />
 
       <Section background="white">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
-          Find The Right Learning Plan
-        </h2>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {formats.map((format) => (
-            <Card
-              key={format.slug}
-              className="h-full flex flex-col overflow-hidden p-0 transition-shadow hover:shadow-md"
-            >
-              <img
-                src={format.image}
-                alt={format.name}
-                className="h-40 w-full object-cover"
-              />
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-heading text-lg font-semibold text-ink">
-                  {format.name}
-                </h3>
-                <p className="mt-1 text-sm text-primary flex-1">
-                  {format.tagline}
-                </p>
-                <Link
-                  href={`/courses#${format.slug}`}
-                  className="sweep-link mt-4 inline-flex items-center text-sm font-medium rounded-sm transition-transform duration-150 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  Learn More →
-                </Link>
-              </div>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      <SectionDivider />
-
-      <Section background="sky">
         <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
           Testimonials
         </h2>
@@ -239,15 +422,14 @@ export default function Home() {
           Ready to see what your child could build?
         </h2>
         <p className="mt-3 text-white/90 max-w-xl mx-auto">
-          Book a free demo session or browse our courses to find the right
-          fit.
+          Join our classes, or start with an Aurolynx kit at home.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <Button href="/courses" variant="secondary">
-            Explore Courses
+            I want to join classes
           </Button>
-          <Button href="/contact" variant="secondary">
-            Book a Free Demo
+          <Button href="/aurolynx#kits" variant="secondary">
+            I want to buy learning kits
           </Button>
         </div>
       </Section>
