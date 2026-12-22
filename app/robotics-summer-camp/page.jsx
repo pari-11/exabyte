@@ -1,6 +1,7 @@
 import { FaInstagram } from "react-icons/fa";
 import Section from "@/components/ui/Section";
-import Button from "@/components/ui/Button";
+import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
+import { DEMO_TYPE } from "@/lib/enquiryTypes";
 
 export const metadata = {
   title: "Robotics Summer Camp | Exabyte Academy",
@@ -18,7 +19,7 @@ const reels = [
   },
   {
     year: 2025,
-    url: "https://www.instagram.com/reel/DKcBMP8zQ5SvQWCL3B9TUxEGLiU7TrtCqnaKnU0/",
+    url: "https://www.instagram.com/reel/DKcBMP8zQ5S/",
     embed: false,
   },
 ];
@@ -34,16 +35,17 @@ export default function RoboticsSummerCampPage() {
           <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
             Robotics Summer Camp
           </h1>
-          <p className="mt-4 max-w-xl text-white/90">
-            Details about this year&apos;s Robotics Summer Camp are coming
-            soon. Check back shortly, or get in touch to be notified when
-            registrations open.
+          <p className="mt-3 max-w-xl text-lg text-white/90">
+            A summer of robots, games and new friends, where every day is
+            hands-on and every child builds something to be proud of.
           </p>
-          <div className="mt-8">
-            <Button href="/contact" variant="secondary">
-              Notify Me
-            </Button>
-          </div>
+          <EnquiryTriggerButton
+            format={DEMO_TYPE}
+            variant="secondary"
+            className="mt-6"
+          >
+            Enquire Now
+          </EnquiryTriggerButton>
         </div>
       </Section>
 

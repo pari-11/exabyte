@@ -1,26 +1,16 @@
-import { FaRobot, FaBrain, FaPen, FaFilePdf } from "react-icons/fa";
+import Link from "next/link";
+import { FaListUl } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import SectionDivider from "@/components/ui/SectionDivider";
-import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
 import { courses, formats } from "@/data/courses";
-import { DEMO_TYPE } from "@/lib/enquiryTypes";
-
-const courseIcons = {
-  robotics: FaRobot,
-  ai: FaBrain,
-  writing: FaPen,
-};
-
-function formatFee(amount) {
-  return `₹${amount.toLocaleString("en-IN")}`;
-}
+import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
 
 export const metadata = {
-  title: "Courses | Exabyte Academy",
+  title: "Classes | Exabyte Academy",
   description:
-    "Explore Robotics, Artificial Intelligence, and Technical Writing courses at Exabyte Academy, available as Personal Mentoring, Community Learning, and Academy Classroom sessions.",
+    "Explore Robotics and Technical Writing classes at Exabyte Academy, available as Personal Mentoring, Community Learning, and Academy Classroom sessions.",
 };
 
 export default function CoursesPage() {
@@ -32,12 +22,12 @@ export default function CoursesPage() {
       >
         <div className="relative z-10">
           <h1 className="font-heading text-3xl sm:text-4xl font-semibold max-w-2xl">
-            Courses built to turn curiosity into real skills
+            Classes built to turn curiosity into real skills
           </h1>
           <p className="mt-4 max-w-xl text-white/90">
             At Exabyte Academy, learning goes beyond textbooks. Our
-            project-based courses in Robotics, AI, and Technical Writing
-            build practical skills, creativity, and confidence — inspiring
+            project-based Robotics classes build practical skills,
+            creativity, and confidence — inspiring
             curiosity and preparing students for whatever comes next.
           </p>
         </div>
@@ -47,15 +37,22 @@ export default function CoursesPage() {
         <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-ink">
           Our Courses
         </h2>
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
           {courses.map((course) => {
-            const Icon = courseIcons[course.icon];
             return (
-              <Card key={course.slug} className="h-full flex flex-col">
-                {Icon && (
-                  <Icon size={28} className="text-primary" aria-hidden="true" />
+              <Card
+                key={course.slug}
+                className="flex h-full flex-col overflow-hidden p-0"
+              >
+                {course.image && (
+                  <img
+                    src={course.image.src}
+                    alt={course.image.alt}
+                    className="aspect-[5/3] w-full object-cover"
+                  />
                 )}
-                <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
+                <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-heading text-lg font-semibold text-ink">
                   {course.name}
                 </h3>
                 <p className="mt-2 text-sm text-navy/80">
@@ -69,15 +66,14 @@ export default function CoursesPage() {
                     Available online
                   </p>
                 )}
-                <a
-                  href={course.syllabus}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-accent rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                <Link
+                  href={`/courses/${course.slug}/`}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md border-2 border-primary px-6 py-3 text-base font-semibold text-primary transition-all duration-150 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <FaFilePdf aria-hidden="true" />
-                  Check Syllabus
-                </a>
+                  <FaListUl size={18} aria-hidden="true" />
+                  View syllabus
+                </Link>
+                </div>
               </Card>
             );
           })}
@@ -91,66 +87,37 @@ export default function CoursesPage() {
           Find The Right Learning Plan
         </h2>
         <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {formats.map((format) => (
-            <Card key={format.slug} id={format.slug} className="flex flex-col">
-              <h3 className="font-heading text-lg font-semibold text-ink">
-                {format.name}
-              </h3>
-              <p className="mt-1 text-sm font-medium text-primary">
-                {format.tagline}
-              </p>
-              <p className="mt-2 text-sm text-navy/80">
-                {format.description}
-              </p>
+          {formats.map((format) => {
+            return (
+              <Card
+                key={format.slug}
+                id={format.slug}
+                className="flex scroll-mt-28 flex-col overflow-hidden p-0"
+              >
+                <img
+                  src={format.image}
+                  alt=""
+                  className="aspect-[5/3] w-full object-cover"
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-heading text-lg font-semibold text-ink">
+                    {format.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-primary">
+                    {format.tagline}
+                  </p>
+                  <p className="mb-6 mt-2 text-sm text-navy/80">{format.short}</p>
 
-              <ul className="mt-5 flex flex-col gap-4 flex-1">
-                {courses.map((course) => {
-                  const offering = course.offerings[format.slug];
-                  return (
-                    <li
-                      key={course.slug}
-                      className="border-t border-line pt-4 first:border-t-0 first:pt-0"
-                    >
-                      <p className="text-sm font-semibold text-ink">
-                        {course.name}
-                      </p>
-                      {offering.status === "available" ? (
-                        <>
-                          <ul className="mt-2 list-disc pl-5 flex flex-col gap-1">
-                            {offering.bullets.map((bullet) => (
-                              <li
-                                key={bullet}
-                                className="text-sm text-navy/80"
-                              >
-                                {bullet}
-                              </li>
-                            ))}
-                          </ul>
-                          <p className="mt-2 text-sm text-navy/70">
-                            Duration: {offering.duration.hours} Hours ·{" "}
-                            {offering.duration.weeks} Weeks
-                          </p>
-                          <p className="mt-1 text-sm font-semibold text-ink">
-                            Course Fee: {formatFee(offering.fee)}
-                            {offering.feeUnit === "per-student" &&
-                              " per student"}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="mt-1 text-sm text-navy/60 italic">
-                          {offering.message}
-                        </p>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <EnquiryTriggerButton format={format.slug} className="mt-6 w-full">
-                {format.ctaLabel}
-              </EnquiryTriggerButton>
-            </Card>
-          ))}
+                  <EnquiryTriggerButton
+                    format={format.slug}
+                    className="mt-auto w-full"
+                  >
+                    {format.ctaLabel}
+                  </EnquiryTriggerButton>
+                </div>
+              </Card>
+            );
+          })}
         </div>
       </Section>
 
@@ -162,13 +129,10 @@ export default function CoursesPage() {
           Ready to start your child&apos;s learning journey?
         </h2>
         <p className="mt-3 text-white/90 max-w-xl mx-auto">
-          Get in touch and we&apos;ll help you pick the right course and
+          Get in touch and we&apos;ll help you pick the right class and
           format.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-          <EnquiryTriggerButton format={DEMO_TYPE} variant="secondary">
-            Book a Free Demo
-          </EnquiryTriggerButton>
           <Button href="/contact" variant="secondary">
             Talk to Us
           </Button>

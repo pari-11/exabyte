@@ -18,7 +18,7 @@ export default function BlogPage() {
           </h1>
           <p className="mt-4 max-w-xl text-white/90">
             We&apos;re working on our first posts. Check back soon for
-            articles on Robotics, AI, and Technical Writing.
+            articles on Robotics and STEM.
           </p>
         </div>
       </Section>

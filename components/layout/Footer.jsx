@@ -17,7 +17,7 @@ export default function Footer() {
   const pathname = usePathname();
   const isAurolynx = pathname.startsWith("/aurolynx");
   const exploreLinks = isAurolynx
-    ? site.footerLinks.explore.filter((link) => link.label !== "Book a Free Demo")
+    ? site.footerLinks.explore.filter((link) => link.label !== "Enquire Now")
     : site.footerLinks.explore;
 
   return (

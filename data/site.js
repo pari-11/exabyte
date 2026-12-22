@@ -1,31 +1,35 @@
 export const site = {
   name: "Exabyte Academy",
   tagline: "Learn. Build. Innovate.",
-  phone: "+91 98508 81431",
+  phone: "+91 90759 42631",
   footerPhones: ["+91 90759 42631", "+91 98508 81431"],
   email: "info@exabyteacademy.com",
   navLinks: [
-    { label: "Home", href: "/" },
-    { label: "About Us", href: "/about" },
-    { label: "Courses", href: "/courses" },
-    { label: "Robotics Summer Camp", href: "/robotics-summer-camp" },
-    { label: "Aurolynx", href: "/aurolynx", tone: "peach" },
+    { label: "Classes", href: "/courses" },
+    { label: "Summer Camp", href: "/robotics-summer-camp" },
+    { label: "Aurolynx Robotics Kits", href: "/aurolynx", tone: "peach" },
+    { label: "About", href: "/about" },
   ],
   // Shown instead of navLinks on the Aurolynx pages.
   aurolynxNavLinks: [
     { label: "Home", href: "/aurolynx", tone: "peach" },
     { label: "About Us", href: "/aurolynx/about", tone: "peach" },
-    { label: "Kits", href: "/aurolynx#kits", tone: "peach" },
     { label: "Exabyte Academy", href: "/" },
+  ],
+  // Numbers for the homepage trust strip.
+  homeStats: [
+    { value: "500+", label: "People reached" },
+    { value: "100+", label: "Students taught" },
+    { value: "15+", label: "Years of teaching" },
   ],
   footerLinks: {
     explore: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
-      { label: "Courses", href: "/courses" },
+      { label: "Classes", href: "/courses" },
       { label: "Aurolynx", href: "/aurolynx" },
       { label: "Robotics Summer Camp", href: "/robotics-summer-camp" },
-      { label: "Book a Free Demo", href: "/contact" },
+      { label: "Enquire Now", href: "/contact" },
     ],
   },
   socialLinks: [
@@ -40,3 +44,8 @@ export const site = {
   whatsappLink:
     "https://wa.me/919075942631?text=Hi%2C%20I%20would%20like%20to%20enquire%20about...",
 };
+
+// A WhatsApp chat link with the message already typed.
+export function whatsappUrl(message) {
+  return `https://wa.me/919075942631?text=${encodeURIComponent(message)}`;
+}

@@ -7,12 +7,14 @@ import {
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
+import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
+import { DEMO_TYPE } from "@/lib/enquiryTypes";
 import SectionDivider from "@/components/ui/SectionDivider";
 
 export const metadata = {
   title: "About | Exabyte Academy",
   description:
-    "Learn about Exabyte Academy — a Pune-based institute teaching practical, project-based technology skills through Robotics, Artificial Intelligence, and Technical Writing.",
+    "Learn about Exabyte Academy — a Pune-based institute teaching practical, project-based technology skills through Robotics and STEM.",
 };
 
 const reasons = [
@@ -34,7 +36,7 @@ const reasons = [
   {
     icon: FaCertificate,
     title: "Certification on completion",
-    description: "Every course ends with a certificate recognising the skills built.",
+    description: "Every class ends with a certificate recognising the skills built.",
   },
 ];
 
@@ -120,16 +122,16 @@ export default function AboutPage() {
           Want to know more before you decide?
         </h2>
         <p className="mt-3 text-white/90 max-w-xl mx-auto">
-          Browse our courses or reach out and we&apos;ll walk you through
+          Browse our classes or reach out and we&apos;ll walk you through
           how we teach.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <Button href="/courses" variant="secondary">
-            Explore Courses
+            Explore Classes
           </Button>
-          <Button href="/contact" variant="secondary">
-            Book a Free Demo
-          </Button>
+          <EnquiryTriggerButton format={DEMO_TYPE} variant="secondary">
+            Enquire Now
+          </EnquiryTriggerButton>
         </div>
       </Section>
     </main>

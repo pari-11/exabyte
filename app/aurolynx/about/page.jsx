@@ -9,13 +9,16 @@ import {
   FaFlask,
   FaChalkboardTeacher,
   FaLightbulb,
+  FaDigitalTachograph,
+  FaMicrochip,
+  FaRobot,
+  FaMagnet,
+  FaArrowRight,
 } from "react-icons/fa";
 import Section from "@/components/ui/Section";
-import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import SectionDivider from "@/components/ui/SectionDivider";
-import { kits, kitAudience } from "@/data/kits";
-import { kitGuides } from "@/data/kitGuides";
+import { kitAudience } from "@/data/kits";
 
 export const metadata = {
   title: "About | Aurolynx",
@@ -28,17 +31,33 @@ const steps = [
     icon: FaSearch,
     title: "Explore",
     description: "Meet batteries, bulbs, LEDs, sensors and motors, and find out what each one does.",
+    chips: ["Batteries", "Bulbs", "LEDs", "Sensors", "Motors"],
   },
   {
     icon: FaBolt,
     title: "Develop",
     description: "Make the connections yourself, test your circuit and see what changes.",
+    chips: ["Connect", "Test", "Observe"],
   },
   {
     icon: FaCogs,
     title: "Evolve",
     description: "Take what you have learned further, up to a robot car that follows your hand.",
+    chips: ["Robot car", "Follows your hand"],
   },
+];
+
+
+// What the kits cover. The cards are display only, not links.
+const topics = [
+  { name: "Electricity and circuits", icon: FaBolt, image: "/images/topic-electricity.jpg", position: "center 55%" },
+  { name: "Robotics and automation", icon: FaRobot, image: "/images/topic-automation.jpg", position: "center 45%" },
+  { name: "Electronic components", icon: FaMicrochip, image: "/images/topic-components-board.jpg" },
+  { name: "7 segment displays", icon: FaDigitalTachograph, image: "/images/topic-seven-segment.jpg", position: "center 52%" },
+  { name: "Motors and sensors", icon: FaCogs, image: "/images/topic-components.jpg", position: "center 62%" },
+  { name: "Magnetism and mechanics", icon: FaMagnet, image: "/images/topic-magnetism.jpg" },
+  // A card without an `image` shows its icon on a tinted panel instead. A
+  // photo can be nudged with `position: "center 30%"`.
 ];
 
 // Same order as kitAudience.
@@ -55,84 +74,145 @@ const heading = "font-heading text-2xl sm:text-3xl font-semibold text-ink";
 export default function AurolynxAboutPage() {
   return (
     <main>
-      <Section background="none" className="aurolynx-hero overflow-hidden text-white">
-        <div className="relative z-10 grid items-center gap-10 md:grid-cols-[1fr_auto]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-[#ffc55c]">
-              Tech innovators · Shaping future minds
-            </p>
-            <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-semibold leading-tight">
-              Science you can
-              <br />
-              wire up yourself
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/90">
-              Aurolynx is the learning kit brand from Exabyte Academy. Our kits
-              turn electricity, electronics and robotics from diagrams in a book
-              into things that light up, buzz and move.
-            </p>
-            <div className="mt-8">
-              <Button href="/aurolynx#kits" variant="peach">
-                See our kits
-              </Button>
-            </div>
-          </div>
-          <div className="w-64 justify-self-center rounded-2xl bg-white p-4 shadow-2xl lg:w-80">
-            <img
-              src="/images/aurolynx-logo.png"
-              alt="Aurolynx logo"
-              width={700}
-              height={541}
-              className="h-auto w-full"
-            />
+      {/* Same teal banner as the homepage's kits slide: the picture sits on the
+          right, and the left is a gradient copied from the picture's own edge. */}
+      <Section
+        background="none"
+        className="relative overflow-hidden text-white"
+        style={{
+          background:
+            'url("/images/slideshow/kits-teal.jpg") right center / auto 100% no-repeat, linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%)',
+        }}
+      >
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#002526]/85 via-[#002526]/40 to-transparent md:hidden"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#ffc55c]">
+            Tech innovators · Shaping future minds
+          </p>
+          <h1 className="mt-3 font-heading text-4xl sm:text-5xl font-semibold leading-tight">
+            Science you can
+            <br />
+            wire up yourself
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-white/90">
+            Aurolynx is the learning kit brand from Exabyte Academy. Our kits
+            turn electricity, electronics and robotics from diagrams in a book
+            into things that light up, buzz and move.
+          </p>
+          <div className="mt-8">
+            <Button href="/aurolynx#kits" variant="peach" className="gap-2">
+              See our kits
+              <FaArrowRight size={14} aria-hidden="true" />
+            </Button>
           </div>
         </div>
       </Section>
 
-      <Section background="white">
-        <h2 className={heading}>What you can build</h2>
+      <Section background="mist" className="overflow-hidden">
+        <h2 className={heading}>Topics you will explore</h2>
         <p className="mt-3 max-w-2xl text-navy/80">
-          Four kits, each with its own experiments. Pick where you want to start.
+          Hands-on experiments that build real understanding of electricity,
+          electronics and robotics, one idea at a time.
         </p>
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {kits.map((kit) => (
-            <Link
-              key={kit.slug}
-              href={`/aurolynx/${kit.slug}`}
-              className="group overflow-hidden rounded-xl border border-peach-line bg-white transition-all hover:-translate-y-1 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        {/* A row of tilted cards, each straightening and lifting on hover. Below
+            a large screen the row scrolls sideways. */}
+        <ul className="-mx-4 mt-8 flex snap-x gap-4 overflow-x-auto px-4 py-10 sm:-mx-6 sm:px-6 lg:gap-0 lg:overflow-visible">
+          {topics.map(({ name, icon: Icon, image, position }, i) => (
+            <li
+              key={name}
+              className={`w-48 shrink-0 snap-center transition-transform duration-300 [transform:perspective(900px)_rotateY(-24deg)_rotateZ(2deg)] hover:z-10 motion-safe:hover:[transform:perspective(900px)_rotateY(0deg)_rotateZ(0deg)_translateY(-10px)] lg:w-auto lg:flex-1 ${
+                i > 0 ? "lg:-ml-3" : ""
+              }`}
             >
-              <div className="aspect-square overflow-hidden">
-                <img
-                  src={kit.photos[0].src}
-                  alt={kit.photos[0].alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+              <div className="flex h-60 flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-lg transition-shadow hover:shadow-2xl">
+                {image ? (
+                  <img
+                    src={image}
+                    alt=""
+                    loading="lazy"
+                    style={position ? { objectPosition: position } : undefined}
+                    className="h-32 w-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-32 w-full items-center justify-center bg-peach-soft text-peach-deep">
+                    <Icon size={44} aria-hidden="true" />
+                  </span>
+                )}
+                <span className="flex flex-1 items-center gap-2 p-4 font-heading text-base font-semibold leading-snug text-ink">
+                  {name}
+                </span>
               </div>
-              <div className="border-t border-peach-line p-4">
-                <h3 className="font-heading font-semibold text-ink">{kit.name}</h3>
-                <p className="mt-1 text-sm text-peach-deep">
-                  {kitGuides[kit.slug].length} guided sections
-                </p>
-              </div>
-            </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <Section background="none" className="bg-peach-soft">
         <h2 className={`${heading} text-center`}>Explore. Develop. Evolve.</h2>
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {steps.map(({ icon: Icon, title, description }) => (
-            <Card key={title} className="border-peach-line text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#0b2560] text-[#ffc55c]">
-                <Icon size={26} aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-ink">{title}</h3>
-              <p className="mt-2 text-sm text-navy/80">{description}</p>
-            </Card>
+        <p className="mx-auto mt-3 max-w-xl text-center text-navy/80">
+          Every kit takes a child up the same three steps, from curious to
+          confident.
+        </p>
+        {/* The cards climb from left to right, with an arrow between each, to
+            show learning building step by step. */}
+        <ol className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start md:gap-10">
+          {steps.map(({ icon: Icon, title, description, chips }, i) => (
+            <li
+              key={title}
+              className={`relative ${["md:mt-20", "md:mt-10", "md:mt-0"][i]}`}
+            >
+              <div className="group relative overflow-hidden rounded-2xl border border-peach-line bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+                <span
+                  className="pointer-events-none absolute -right-2 -top-4 select-none font-heading text-8xl font-bold text-peach-soft"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#0b2560] text-[#ffc55c] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
+                  <Icon size={26} aria-hidden="true" />
+                </span>
+                <p className="relative mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-peach-deep">
+                  Step {i + 1}
+                  <span className="flex gap-1" aria-hidden="true">
+                    {steps.map((_, n) => (
+                      <span
+                        key={n}
+                        className={`h-1.5 w-5 rounded-full ${
+                          n <= i ? "bg-peach-deep" : "bg-peach-line"
+                        }`}
+                      />
+                    ))}
+                  </span>
+                </p>
+                <h3 className="relative mt-2 font-heading text-2xl font-semibold text-ink">
+                  {title}
+                </h3>
+                <p className="relative mt-2 text-sm text-navy/80">{description}</p>
+                <ul className="relative mt-4 flex flex-wrap gap-2">
+                  {chips.map((chip) => (
+                    <li
+                      key={chip}
+                      className="rounded-full bg-peach-soft px-3 py-1 text-xs font-medium text-ink"
+                    >
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {i < steps.length - 1 && (
+                <span
+                  className="absolute -right-8 top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#ffc55c] text-[#0b2560] shadow md:flex"
+                  aria-hidden="true"
+                >
+                  <FaArrowRight size={12} />
+                </span>
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </Section>
 
       <Section background="white">

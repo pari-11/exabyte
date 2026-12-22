@@ -1,12 +1,14 @@
 "use client";
 
+import { FaWhatsapp } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
 import { validateEnquiry, isValid, coursesForType } from "@/lib/validation";
+import { buildEnquiryMessage } from "@/lib/enquiryWhatsApp";
+import { whatsappUrl } from "@/data/site";
 import {
   DEMO_TYPE,
   enquiryTypeOptions,
-  groupTypeOptions,
   timeSlotOptions,
   learningDayOptions,
   visitTimeSlotOptions,
@@ -150,6 +152,7 @@ export default function EnquiryFormCore({
   const [touched, setTouched] = useState({});
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [formError, setFormError] = useState("");
+  const [waLink, setWaLink] = useState("");
   const inputRefs = useRef({});
   const honeypotRef = useRef(null);
 
@@ -208,6 +211,16 @@ export default function EnquiryFormCore({
     setStatus("submitting");
     setFormError("");
 
+    // The enquiry goes out two ways: an email to the academy, and a WhatsApp
+    // message the visitor sends from their own phone or WhatsApp Web. The
+    // WhatsApp tab is opened right now, while the click still counts (browsers
+    // block pop-ups opened after a wait), and pointed at the message below.
+    const link = whatsappUrl(buildEnquiryMessage(values));
+    const waTab = window.open("about:blank", "_blank");
+    const openWhatsApp = () => {
+      if (waTab) waTab.location.href = link;
+    };
+
     try {
       const res = await fetch("/enquiry.php", {
         method: "POST",
@@ -220,6 +233,8 @@ export default function EnquiryFormCore({
       const result = await res.json();
 
       if (!res.ok || !result.ok) {
+        // The server rejected a field: show it and let the visitor fix it.
+        waTab?.close();
         setErrors((prev) => ({ ...prev, ...result.errors }));
         setFormError(
           result.errors?.form || "Something went wrong — please try again."
@@ -227,13 +242,15 @@ export default function EnquiryFormCore({
         setStatus("error");
         return;
       }
-
-      setStatus("success");
-      onValuesChange?.(null);
     } catch {
-      setFormError("Something went wrong — please try again.");
-      setStatus("error");
+      // The email could not be sent (offline, or no email service here). The
+      // WhatsApp message is still ready, so carry on with that.
     }
+
+    openWhatsApp();
+    setWaLink(link);
+    setStatus("success");
+    onValuesChange?.(null);
   }
 
   function handleReset() {
@@ -251,9 +268,24 @@ export default function EnquiryFormCore({
         <p className="font-heading text-lg font-semibold text-ink">
           Thanks — we&apos;ll get back to you soon.
         </p>
-        <Button className="mt-6" onClick={handleReset}>
-          Send another enquiry
-        </Button>
+        <p className="mt-3 text-sm text-navy/80">
+          We&apos;ve opened WhatsApp with your details already typed. Just tap
+          <span className="font-semibold"> Send </span>
+          to message us, and you&apos;ll get a faster reply.
+        </p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full bg-[#128c4a] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f7a40] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            Open WhatsApp again
+          </a>
+          <Button variant="secondary" onClick={handleReset}>
+            Send another enquiry
+          </Button>
+        </div>
       </div>
     );
   }
@@ -320,43 +352,11 @@ export default function EnquiryFormCore({
               className={inputClass(errors.organizationName)}
             />
           </Field>
-          <Field
-            label="Contact person (optional)"
-            error={errors.contactPerson}
-            htmlFor="contactPerson"
-          >
-            <input
-              id="contactPerson"
-              ref={(el) => (inputRefs.current.contactPerson = el)}
-              type="text"
-              value={values.contactPerson}
-              onChange={(e) => handleChange("contactPerson", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.contactPerson)}
-            />
-          </Field>
 
           <SectionHeading>Contact Details</SectionHeading>
           {contactFields()}
 
           <SectionHeading>Group Details</SectionHeading>
-          <Field label="Type of group" error={errors.groupType} htmlFor="groupType">
-            <select
-              id="groupType"
-              ref={(el) => (inputRefs.current.groupType = el)}
-              value={values.groupType}
-              onChange={(e) => handleChange("groupType", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.groupType)}
-            >
-              <option value="">Select a group type</option>
-              {groupTypeOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </Field>
           <Field
             label="Number of participants"
             error={errors.participants}
@@ -411,85 +411,11 @@ export default function EnquiryFormCore({
               className={inputClass(errors.venueAddress)}
             />
           </Field>
-
-          <SectionHeading>Course Selection</SectionHeading>
-          <Field
-            label="Interested course"
-            error={errors.course}
-            htmlFor="course"
-          >
-            <select
-              id="course"
-              ref={(el) => (inputRefs.current.course = el)}
-              value={values.course}
-              onChange={(e) => handleChange("course", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.course)}
-            >
-              <option value="">Select a course</option>
-              {availableCourses.map((course) => (
-                <option key={course.slug} value={course.slug}>
-                  {course.name}
-                </option>
-              ))}
-            </select>
-          </Field>
-
-          <Field
-            label="Preferred start date (optional)"
-            error={errors.startDate}
-            htmlFor="startDate"
-          >
-            <input
-              id="startDate"
-              ref={(el) => (inputRefs.current.startDate = el)}
-              type="date"
-              value={values.startDate}
-              onChange={(e) => handleChange("startDate", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.startDate)}
-            />
-          </Field>
-
-          <CheckboxGroup
-            label="Preferred learning days (optional)"
-            options={learningDayOptions}
-            values={values.days}
-            onToggle={(value, checked) =>
-              handleCheckboxGroupToggle("days", value, checked)
-            }
-            disabled={disabled}
-          />
-          <RadioGroup
-            label="Preferred time slot (optional)"
-            name="timeSlot"
-            options={timeSlotOptions}
-            value={values.timeSlot}
-            onChange={(value) => handleChange("timeSlot", value)}
-            disabled={disabled}
-          />
-
-          <Field
-            label="Special requirements (optional)"
-            error={errors.message}
-            htmlFor="message"
-          >
-            <textarea
-              id="message"
-              ref={(el) => (inputRefs.current.message = el)}
-              rows={4}
-              placeholder="e.g. Robotics kits required, indoor classroom, project demonstration, certificates"
-              value={values.message}
-              onChange={(e) => handleChange("message", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.message)}
-            />
-          </Field>
         </>
       ) : type === "academy-classroom" ? (
         <>
-          <SectionHeading>Visitor Information</SectionHeading>
-          <Field label="Visitor name" error={errors.fullName} htmlFor="fullName">
+          <SectionHeading>Student Information</SectionHeading>
+          <Field label="Student name" error={errors.fullName} htmlFor="fullName">
             <input
               id="fullName"
               ref={(el) => (inputRefs.current.fullName = el)}
@@ -501,7 +427,7 @@ export default function EnquiryFormCore({
             />
           </Field>
           <Field
-            label="Parent/guardian name (if applicable)"
+            label="Parent/guardian name"
             error={errors.guardianName}
             htmlFor="guardianName"
           >
@@ -527,119 +453,9 @@ export default function EnquiryFormCore({
               className={inputClass(errors.studentAge)}
             />
           </Field>
-          <Field
-            label="School / college (optional)"
-            error={errors.schoolName}
-            htmlFor="schoolName"
-          >
-            <input
-              id="schoolName"
-              ref={(el) => (inputRefs.current.schoolName = el)}
-              type="text"
-              value={values.schoolName}
-              onChange={(e) => handleChange("schoolName", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.schoolName)}
-            />
-          </Field>
-          <Field label="Grade / year (optional)" error={errors.grade} htmlFor="grade">
-            <input
-              id="grade"
-              ref={(el) => (inputRefs.current.grade = el)}
-              type="text"
-              value={values.grade}
-              onChange={(e) => handleChange("grade", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.grade)}
-            />
-          </Field>
 
           <SectionHeading>Contact Details</SectionHeading>
           {contactFields()}
-
-          <Field
-            label="Interested course (optional)"
-            error={errors.course}
-            htmlFor="course"
-          >
-            <select
-              id="course"
-              ref={(el) => (inputRefs.current.course = el)}
-              value={values.course}
-              onChange={(e) => handleChange("course", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.course)}
-            >
-              <option value="">Select a course</option>
-              {availableCourses.map((course) => (
-                <option key={course.slug} value={course.slug}>
-                  {course.name}
-                  {course.isOnline ? " (Online)" : ""}
-                </option>
-              ))}
-            </select>
-          </Field>
-
-          <Field
-            label="Preferred visit date"
-            error={errors.visitDate}
-            htmlFor="visitDate"
-          >
-            <input
-              id="visitDate"
-              ref={(el) => (inputRefs.current.visitDate = el)}
-              type="date"
-              value={values.visitDate}
-              onChange={(e) => handleChange("visitDate", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.visitDate)}
-            />
-          </Field>
-
-          <RadioGroup
-            label="Preferred time"
-            name="visitTimeSlot"
-            options={visitTimeSlotOptions}
-            value={values.visitTimeSlot}
-            onChange={(value) => handleChange("visitTimeSlot", value)}
-            disabled={disabled}
-            error={errors.visitTimeSlot}
-          />
-
-          <RadioGroup
-            label="Number of visitors (optional)"
-            name="numberOfVisitors"
-            options={visitorCountOptions}
-            value={values.numberOfVisitors}
-            onChange={(value) => handleChange("numberOfVisitors", value)}
-            disabled={disabled}
-          />
-
-          <CheckboxGroup
-            label="What would you like during your visit? (optional)"
-            options={visitPurposeOptions}
-            values={values.visitPurpose}
-            onToggle={(value, checked) =>
-              handleCheckboxGroupToggle("visitPurpose", value, checked)
-            }
-            disabled={disabled}
-          />
-
-          <Field
-            label="Additional questions (optional)"
-            error={errors.message}
-            htmlFor="message"
-          >
-            <textarea
-              id="message"
-              ref={(el) => (inputRefs.current.message = el)}
-              rows={4}
-              value={values.message}
-              onChange={(e) => handleChange("message", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.message)}
-            />
-          </Field>
         </>
       ) : type === DEMO_TYPE ? (
         <>
@@ -688,7 +504,7 @@ export default function EnquiryFormCore({
 
           {contactFields()}
 
-          <Field label="Course" error={errors.course} htmlFor="course">
+          <Field label="Class" error={errors.course} htmlFor="course">
             <select
               id="course"
               ref={(el) => (inputRefs.current.course = el)}
@@ -697,7 +513,7 @@ export default function EnquiryFormCore({
               disabled={disabled}
               className={inputClass(errors.course)}
             >
-              <option value="">Select a course</option>
+              <option value="">Select a class</option>
               {availableCourses.map((course) => (
                 <option key={course.slug} value={course.slug}>
                   {course.name}
@@ -775,43 +591,12 @@ export default function EnquiryFormCore({
               className={inputClass(errors.studentAge)}
             />
           </Field>
-          <Field
-            label="School / college name (optional)"
-            error={errors.schoolName}
-            htmlFor="schoolName"
-          >
-            <input
-              id="schoolName"
-              ref={(el) => (inputRefs.current.schoolName = el)}
-              type="text"
-              value={values.schoolName}
-              onChange={(e) => handleChange("schoolName", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.schoolName)}
-            />
-          </Field>
-          <Field
-            label="Grade / year of study (optional)"
-            error={errors.grade}
-            htmlFor="grade"
-          >
-            <input
-              id="grade"
-              ref={(el) => (inputRefs.current.grade = el)}
-              type="text"
-              value={values.grade}
-              onChange={(e) => handleChange("grade", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.grade)}
-            />
-          </Field>
-
           <SectionHeading>Contact Details</SectionHeading>
           {contactFields()}
 
-          <SectionHeading>Course Selection</SectionHeading>
+          <SectionHeading>Class Selection</SectionHeading>
           <Field
-            label="Which course are you interested in?"
+            label="Which class are you interested in?"
             error={errors.course}
             htmlFor="course"
           >
@@ -823,7 +608,7 @@ export default function EnquiryFormCore({
               disabled={disabled}
               className={inputClass(errors.course)}
             >
-              <option value="">Select a course</option>
+              <option value="">Select a class</option>
               {availableCourses.map((course) => (
                 <option key={course.slug} value={course.slug}>
                   {course.name}
@@ -832,24 +617,6 @@ export default function EnquiryFormCore({
               ))}
             </select>
           </Field>
-
-          <CheckboxGroup
-            label="Preferred learning days (optional)"
-            options={learningDayOptions}
-            values={values.days}
-            onToggle={(value, checked) =>
-              handleCheckboxGroupToggle("days", value, checked)
-            }
-            disabled={disabled}
-          />
-          <RadioGroup
-            label="Preferred time slot (optional)"
-            name="timeSlot"
-            options={timeSlotOptions}
-            value={values.timeSlot}
-            onChange={(value) => handleChange("timeSlot", value)}
-            disabled={disabled}
-          />
 
           <SectionHeading>Location</SectionHeading>
           <Field label="City" error={errors.city} htmlFor="city">
@@ -864,7 +631,7 @@ export default function EnquiryFormCore({
             />
           </Field>
           <Field
-            label="Area / locality (optional)"
+            label="Area / locality"
             error={errors.locality}
             htmlFor="locality"
           >
@@ -876,22 +643,6 @@ export default function EnquiryFormCore({
               onChange={(e) => handleChange("locality", e.target.value)}
               disabled={disabled}
               className={inputClass(errors.locality)}
-            />
-          </Field>
-
-          <Field
-            label="What would you like to learn or achieve? (optional)"
-            error={errors.message}
-            htmlFor="message"
-          >
-            <textarea
-              id="message"
-              ref={(el) => (inputRefs.current.message = el)}
-              rows={4}
-              value={values.message}
-              onChange={(e) => handleChange("message", e.target.value)}
-              disabled={disabled}
-              className={inputClass(errors.message)}
             />
           </Field>
         </>
@@ -918,9 +669,18 @@ export default function EnquiryFormCore({
       {status === "error" && formError && (
         <p className="text-sm text-red-600">{formError}</p>
       )}
+      <p className="text-xs text-navy/60">
+        When you submit, we&apos;ll also open WhatsApp with your details so you
+        can send them to us in one tap.
+      </p>
 
       <div className="flex flex-col sm:flex-row gap-3">
-        <Button type="submit" disabled={disabled} className="w-full sm:w-auto">
+        <Button
+          type="submit"
+          disabled={disabled}
+          className="w-full gap-2 sm:w-auto"
+        >
+          <FaWhatsapp size={18} aria-hidden="true" />
           {disabled ? "Sending…" : SUBMIT_LABELS[type]}
         </Button>
         <Button
@@ -948,21 +708,6 @@ export default function EnquiryFormCore({
             onChange={(e) => handleChange("mobile", e.target.value)}
             disabled={disabled}
             className={inputClass(errors.mobile)}
-          />
-        </Field>
-        <Field
-          label="WhatsApp number (optional)"
-          error={errors.whatsapp}
-          htmlFor="whatsapp"
-        >
-          <input
-            id="whatsapp"
-            ref={(el) => (inputRefs.current.whatsapp = el)}
-            type="tel"
-            value={values.whatsapp}
-            onChange={(e) => handleChange("whatsapp", e.target.value)}
-            disabled={disabled}
-            className={inputClass(errors.whatsapp)}
           />
         </Field>
         <Field label="Email address" error={errors.email} htmlFor="email">
