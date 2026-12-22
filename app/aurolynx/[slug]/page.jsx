@@ -32,7 +32,7 @@ export default async function KitPage({ params }) {
     <main>
       <Section background="white">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-navy/60">
-          <Link href="/aurolynx" className="hover:underline">
+          <Link href="/aurolynx/kits" className="hover:underline">
             Aurolynx kits
           </Link>
           <span aria-hidden="true"> › </span>

@@ -30,8 +30,8 @@ function isLinkActive(pathname, href) {
   const path = pathname.replace(/(.)\/$/, "$1"); // drop a trailing slash
   if (href === "/" || href === "/aurolynx") return path === href;
   // "Kits" stays highlighted on each kit's own page.
-  if (href === "/aurolynx#kits") {
-    return path.startsWith("/aurolynx/") && path !== "/aurolynx/about";
+  if (href === "/aurolynx/kits") {
+    return path.startsWith("/aurolynx/");
   }
   return path.startsWith(href);
 }

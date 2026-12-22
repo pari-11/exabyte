@@ -19,7 +19,7 @@ export const site = {
   // Shown instead of navLinks on the Aurolynx pages.
   aurolynxNavLinks: [
     { label: "Home", href: "/aurolynx", tone: "peach" },
-    { label: "About Us", href: "/aurolynx/about", tone: "peach" },
+    { label: "Kits", href: "/aurolynx/kits", tone: "peach" },
     { label: "Exabyte Academy", href: "/" },
   ],
   // Numbers for the homepage trust strip.
