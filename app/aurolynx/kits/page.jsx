@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import { site } from "@/data/site";
+import InViewCard from "@/components/ui/InViewCard";
 import KitPrice from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -36,9 +37,9 @@ export default function AurolynxKitsPage() {
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kits.map((kit, i) => (
-            <article
+            <InViewCard
               key={kit.slug}
-              className={`group relative flex flex-col rounded-2xl border shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-2 hover:border-peach hover:shadow-xl motion-safe:focus-within:-translate-y-2 focus-within:shadow-xl ${
+              className={`group relative flex flex-col rounded-2xl border shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-2 hover:border-peach hover:shadow-xl motion-safe:focus-within:-translate-y-2 focus-within:shadow-xl motion-safe:data-[active]:-translate-y-2 data-[active]:border-peach data-[active]:shadow-xl ${
                 xmas
                   ? "border-[#2a3a72] bg-gradient-to-b from-[#16275a] to-[#0c1738]"
                   : "border-peach-line bg-white"
@@ -58,7 +59,7 @@ export default function AurolynxKitsPage() {
                     <img
                       src={kit.cardHoverImage.src}
                       alt={kit.cardHoverImage.alt}
-                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-focus-within:opacity-100"
+                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-focus-within:opacity-100 group-data-[active]:opacity-100"
                     />
                   )}
                   {xmas && <SnowCap />}
@@ -73,7 +74,7 @@ export default function AurolynxKitsPage() {
                       {kit.number}
                     </span>
                     <h3
-                      className={`mt-1 font-heading text-lg font-semibold group-hover:underline ${
+                      className={`mt-1 font-heading text-lg font-semibold group-hover:underline group-data-[active]:underline ${
                         xmas ? "text-white" : "text-ink"
                       }`}
                     >
@@ -89,7 +90,7 @@ export default function AurolynxKitsPage() {
                   </div>
                   <FaChevronRight
                     size={16}
-                    className={`shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${
+                    className={`shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-data-[active]:translate-x-1 ${
                       xmas ? "text-[#ffd166]" : "text-peach-deep"
                     }`}
                     aria-hidden="true"
@@ -110,7 +111,7 @@ export default function AurolynxKitsPage() {
                 </p>
                 <OrderButton kit={kit} label="Order" compact />
               </div>
-            </article>
+            </InViewCard>
           ))}
         </div>
       </Section>

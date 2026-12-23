@@ -257,3 +257,61 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hanging-star { animation: none; }
 }
+
+/* Santa hat on the card's corner, turned outwards. A little smaller on phones,
+   where the card sits close to the screen edge, so it is not cut off. */
+.santa-corner {
+  left: calc(100% - 34px);
+  top: -36px;
+  transform-origin: 30px 40px;
+  transform: rotate(42deg) scale(0.5);
+}
+@media (min-width: 640px) {
+  .santa-corner {
+    transform: rotate(42deg);
+  }
+}
+
+/* Aurolynx stall slide on phones: the tall picture zoomed in, sitting so the
+   buttons overlap its bottom edge. Above and below it, its own edge colours. */
+.stall-phone {
+  background:
+    url("/images/slideshow/aurolynx-stall-phone.jpg") left 50% bottom calc(506px - 84vw) / 135% auto no-repeat,
+    linear-gradient(#2a187c 50%, #8f1f48 50%);
+}
+@media (min-width: 640px) {
+  .stall-phone {
+    background: url("/images/slideshow/aurolynx-stall-phone.jpg") center / cover no-repeat, #2a187c;
+  }
+}
+
+/* Classroom slide on phones: the room starts just below the text. The lower
+   layer blends the bottom of the picture into its own edge colour. */
+.classes-phone {
+  background:
+    linear-gradient(rgba(92, 36, 47, 0), #5c242f 50%) bottom / 100% 260px no-repeat,
+    url("/images/slideshow/classes-room-phone.jpg") 92% max(-100px, calc(35px - 32vw)) / cover no-repeat,
+    #14234a;
+}
+@media (min-width: 640px) {
+  .classes-phone {
+    background-position: bottom, 92% -35px;
+  }
+}
+
+/* Aurolynx home hero. */
+.kits-hero {
+  background: linear-gradient(to bottom, #012a2f 0%, #08494c 55%, #0b5558 80%, #04484c 100%);
+}
+.kits-hero-band {
+  aspect-ratio: 1086 / 1040;
+  background: url("/images/slideshow/kits-teal-band.jpg") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .kits-hero {
+    background:
+      url("/images/slideshow/kits-teal.jpg") right center / auto 100% no-repeat,
+      linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%);
+  }
+}

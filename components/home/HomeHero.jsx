@@ -12,30 +12,42 @@ const heroSlides = [
   {
     background:
       'linear-gradient(135deg, rgba(0,26,77,0.45) 0%, rgba(0,45,122,0.38) 28%, rgba(0,71,184,0.32) 58%, rgba(15,111,214,0.28) 100%), url("/images/bg-2.jpg") center / cover',
+    bgOnly: true,
+    // Phones only: fills the space where the other slides have a picture.
+    points: [
+      "Robotics and electronics fundamentals",
+      "Coding, microcontrollers and AI",
+      "Real projects they build themselves",
+    ],
     title: "Turn curiosity into things they build",
     text: "Hands-on robotics and STEM that help your child think, build and create with confidence. Learn with expert mentors, or explore at home with Aurolynx learning kits.",
   },
   {
     background:
       'url("/images/slideshow/kits-teal.jpg") right center / auto 100% no-repeat, linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%)',
-    phoneBackground:
-      'url("/images/slideshow/kits-teal.jpg") 70% center / auto 135% no-repeat, #013a3a',
+    // Phones: the picture gets its own band (any width) that fades into a
+    // matching backdrop, so nothing overlaps it.
+    phoneBand: {
+      image: "/images/slideshow/kits-teal-band.jpg",
+      ratio: "1086 / 1040",
+    },
+    phoneBackdrop:
+      "linear-gradient(to bottom, #012a2f 0%, #08494c 55%, #0b5558 80%, #04484c 100%)",
     title: "Original learning kits for curious young minds",
     text: "Aurolynx kits, designed in-house, turn electronics and robotics into hands-on experiments your child can try at home.",
   },
   {
     background:
       'url("/images/slideshow/classes-room.jpg") right center / auto 100% no-repeat, linear-gradient(135deg, #1b2c58 0%, #18284f 50%, #14234a 100%)',
-    phoneBackground:
-      'url("/images/slideshow/classes-room.jpg") center 35% / cover no-repeat',
+    phoneClass: "classes-phone",
     title: "Classes where every child learns by doing",
     text: "Friendly, hands-on sessions led by experienced mentors, with real circuits and real projects in every class.",
   },
   {
     background:
       'url("/images/slideshow/aurolynx-stall.jpg") right center / cover',
-    phoneBackground:
-      'url("/images/slideshow/aurolynx-stall.jpg") 100% 12% / 290% auto no-repeat',
+    // Phones: the full tall picture, with its own gradient (globals.css).
+    phoneClass: "stall-phone",
     title: "Real experiments, real excitement",
     text: "From torch-making challenges to circuits and robot cars, Aurolynx puts hands-on learning in children\'s hands.",
   },
@@ -61,7 +73,7 @@ export default function HomeHero() {
         <div className="mt-5 flex gap-3">
           <Link
             href="/courses"
-            className="group flex w-[calc(50%-0.5rem)] flex-col justify-between gap-2 rounded-2xl bg-white p-3 text-left shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-44"
+            className="group flex w-[calc(50%-0.5rem)] flex-col gap-2 rounded-2xl bg-white p-3 text-left shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-44"
           >
             <span className="flex items-start justify-between">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky text-primary">
@@ -85,7 +97,7 @@ export default function HomeHero() {
           </Link>
           <Link
             href="/aurolynx/kits"
-            className="group flex w-[calc(50%-0.5rem)] flex-col justify-between gap-2 rounded-2xl bg-white p-3 text-left shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-44"
+            className="group flex w-[calc(50%-0.5rem)] flex-col gap-2 rounded-2xl bg-white p-3 text-left shadow-lg transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:w-44"
           >
             <span className="flex items-start justify-between">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-peach-soft text-peach-deep">
