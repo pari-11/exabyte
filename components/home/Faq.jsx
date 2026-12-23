@@ -14,6 +14,15 @@ const faqs = [
       "Electronics fundamentals, coding with Arduino, sensors and motors, and a first look at AI, all through building real projects.",
   },
   {
+    question: "What age group are the robotics classes for?",
+    answer: "Children aged 8 to 14.",
+  },
+  {
+    question: "What are the batch timings?",
+    answer:
+      "Timings are arranged to suit parents. Send us an enquiry with the days and time that work for you.",
+  },
+  {
     question: "Where are robotics classes held?",
     answer:
       "Across Pune, as one-to-one mentoring at your home or group sessions for schools and housing societies, and at our classroom in Bund Garden.",
