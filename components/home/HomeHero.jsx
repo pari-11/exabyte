@@ -42,7 +42,7 @@ const orderedSlides = site.christmas
       {
         ...heroSlides.find((slide) => slide.background.includes("kits-teal")),
         title: "Year-end sale: the gift they explore, not just unwrap",
-        text: "Aurolynx robotics and electronics kits at special prices, so the holidays turn into a build-it-yourself adventure.",
+        text: "Aurolynx robotics and electronics kits at special prices, so the holidays turn into a try-it-yourself adventure.",
       },
       ...heroSlides.filter((slide) => !slide.background.includes("kits-teal")),
     ]
