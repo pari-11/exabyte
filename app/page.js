@@ -295,17 +295,9 @@ export default function Home() {
           <Card className="relative flex h-full flex-col border-peach-line border-t-4 border-t-peach p-8">
             {site.christmas && (
               <>
-                <SantaHat
-                  className="absolute"
-                  style={{
-                    // the middle of the fur band sits on the card's corner,
-                    // and the hat is turned to point up and out
-                    left: "calc(100% - 34px)",
-                    top: "-36px",
-                    transformOrigin: "30px 40px",
-                    transform: "rotate(42deg)",
-                  }}
-                />
+                {/* Position lives in globals.css (.santa-corner): on the card's
+                    corner from tablets up, perched on the top edge on phones. */}
+                <SantaHat className="santa-corner absolute" />
                 <ChristmasCracker
                   title="Christmas"
                   className="mb-4 self-start sm:absolute sm:right-8 sm:top-8 sm:mb-0 sm:rotate-[4deg]"

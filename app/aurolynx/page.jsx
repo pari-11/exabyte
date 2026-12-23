@@ -76,20 +76,10 @@ export default function AurolynxHomePage() {
   const xmas = site.christmas;
   return (
     <main>
-      {/* Same teal banner as the homepage's kits slide: the picture sits on the
-          right, and the left is a gradient copied from the picture's own edge. */}
-      <Section
-        background="none"
-        className="relative overflow-hidden text-white"
-        style={{
-          background:
-            'url("/images/slideshow/kits-teal.jpg") right center / auto 100% no-repeat, linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%)',
-        }}
-      >
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#002526]/85 via-[#002526]/40 to-transparent md:hidden"
-          aria-hidden="true"
-        />
+      {/* Same teal banner as the homepage's kits slide. From tablets up the
+          picture sits on the right; on phones it has its own band under the
+          words. Backgrounds are in globals.css (.kits-hero). */}
+      <Section background="none" className="kits-hero relative overflow-hidden text-white">
         <div className="relative z-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-[#ffc55c]">
             Tech innovators · Shaping future minds
@@ -99,13 +89,18 @@ export default function AurolynxHomePage() {
             <br />
             wire up yourself
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/90">
+          <p className="relative z-10 mt-5 max-w-xl text-lg text-white/90">
             Aurolynx is the learning kit brand from Exabyte Academy. Our kits
             turn electricity, electronics and robotics from diagrams in a book
             into things that light up, buzz and move.
           </p>
-          <div className="mt-8">
-            <Button href="/aurolynx/kits" variant="peach" className="gap-2">
+          {/* Phones: the kits picture, edge to edge, fading into the backdrop. */}
+          <div
+            className="kits-hero-band -mx-4 -mt-6 md:hidden"
+            aria-hidden="true"
+          />
+          <div className="relative -mt-8 md:mt-8">
+            <Button href="/aurolynx/kits" variant="darkred" className="gap-2">
               See our kits
               <FaArrowRight size={14} aria-hidden="true" />
             </Button>

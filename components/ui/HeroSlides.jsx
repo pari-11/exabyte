@@ -1,10 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FaCheck, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const INTERVAL_MS = 5000;
 const SLIDE_MS = 700;
+const FADE =
+  "linear-gradient(to bottom, transparent 0%, #000 9%, #000 84%, transparent 100%)";
+
+// The colour fade of a slide's background, without its picture.
+function backdrop(slide) {
+  const i = slide.background.indexOf("linear-gradient");
+  return i === -1 ? "#0f2a5e" : slide.background.slice(i);
+}
+
+// The same background with the picture centred, for the phone picture block.
+function phonePicture(slide) {
+  return (slide.phoneBackground ?? slide.background)
+    .replace("right center / auto 100%", "center / contain")
+    .replace("right center / cover", "center / cover");
+}
 
 // A hero whose picture AND headline slide away together to the left, while
 // `children` (the fixed buttons) stay put on top. Each slide is
@@ -104,18 +119,32 @@ export default function HeroSlides({ slides, children }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Picture layer */}
-      <div className="absolute inset-0 bg-ink" aria-hidden="true">
+      {/* Picture layer. On phones it runs 6rem past the bottom of the hero and is
+          clipped there: that trims the empty space without resizing or moving
+          any picture, which are all placed against this layer's height. */}
+      <div className="absolute inset-0 bg-ink max-sm:-bottom-24" aria-hidden="true">
         {slides.map((slide, i) => (
-          <div
-            key={slide.title}
-            className="absolute inset-0"
-            style={{ ...slideStyle(i), background: slide.background }}
-          />
+          <div key={slide.title}>
+            <div
+              className="absolute inset-0 hidden lg:block"
+              style={{ ...slideStyle(i), background: slide.background }}
+            />
+            <div
+              className={`absolute inset-0 lg:hidden ${slide.phoneClass ?? ""}`}
+              style={{
+                ...slideStyle(i),
+                // a `phoneClass` slide is styled in globals.css instead
+                background: slide.phoneClass
+                  ? undefined
+                  : (slide.phoneBackdrop ??
+                    (slide.bgOnly ? slide.background : backdrop(slide))),
+              }}
+            />
+          </div>
         ))}
       </div>
 
-      <div className="relative z-10 w-full py-12 sm:py-14 lg:pb-16 lg:pt-8">
+      <div className="relative z-10 w-full pt-10 sm:py-14 lg:pb-16 lg:pt-8">
         {/* Headline layer: all slides share one grid cell, so the height is
             that of the tallest one. */}
         <div className="grid overflow-hidden">
@@ -126,27 +155,66 @@ export default function HeroSlides({ slides, children }) {
               style={slideStyle(i)}
               aria-hidden={i !== current}
             >
-              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+              <div className="mx-auto flex h-full max-w-6xl flex-col px-4 sm:px-6">
                 <h1 className="font-heading text-4xl sm:text-5xl font-semibold max-w-3xl leading-[1.15]">
                   {slide.title}
                 </h1>
-                <p className="mt-3 max-w-xl text-lg text-white/90">
+                <p className="relative z-10 mb-1 mt-3 max-w-xl text-lg text-white/90 lg:mb-0">
                   {slide.text}
                 </p>
+                {slide.points && (
+                  <ul className="mt-4 space-y-2 lg:hidden">
+                    {slide.points.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-sm font-medium"
+                      >
+                        <FaCheck size={13} className="shrink-0" aria-hidden="true" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {/* Phones: the picture runs edge to edge in a band under the words. */}
+                {!slide.bgOnly && !slide.phoneClass && (
+                  <div
+                    className="-mx-4 mt-auto lg:hidden sm:-mx-6"
+                    style={
+                      slide.phoneBand
+                        ? {
+                            aspectRatio: slide.phoneBand.ratio,
+                            // nudged up so it starts right under the words
+                            transform: "translateY(-3.5rem)",
+                            background: `url("${slide.phoneBand.image}") center / 100% 100% no-repeat`,
+                            // melt the top and bottom edges into the backdrop
+                            WebkitMaskImage: FADE,
+                            maskImage: FADE,
+                          }
+                        : {
+                            height: "14rem",
+                            background: phonePicture(slide),
+                          }
+                    }
+                    role="img"
+                    aria-label=""
+                  />
+                )}
               </div>
             </div>
           ))}
         </div>
 
         {/* Fixed content: does not move between slides. */}
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* On phones the buttons ride up over the lower part of the picture. The
+            translate keeps the section height, so no picture shifts.  */}
+        <div className="relative mx-auto -mt-12 max-w-6xl -translate-y-[6rem] px-4 sm:mt-0 sm:translate-y-0 sm:px-6">
           {children}
         </div>
       </div>
 
       {count > 1 && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-14 z-20 mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 sm:px-6"
+          className="pointer-events-none absolute inset-x-0 bottom-8 z-20 sm:bottom-14 mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 sm:px-6"
           role="group"
           aria-label="Slideshow controls"
         >

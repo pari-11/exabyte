@@ -145,6 +145,12 @@ export default async function SyllabusPage({ params }) {
             const available = offering?.status === "available";
             return (
               <Card key={format.slug} className="flex flex-col">
+                {/* Phones: the format's picture tops the card. */}
+                <img
+                  src={format.image}
+                  alt=""
+                  className="mb-4 aspect-[5/3] w-full rounded-lg object-cover sm:hidden"
+                />
                 <h3 className="font-heading text-lg font-semibold text-ink">
                   {format.name}
                 </h3>
