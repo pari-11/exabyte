@@ -1,3 +1,4 @@
+import JsonLd from "@/components/JsonLd";
 import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -18,9 +19,32 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Exabyte Academy | Coaching Institute",
+  // makes the page and preview-image addresses above full ones
+  metadataBase: new URL(site.url),
+  title: "Exabyte Academy | Robotics & STEM Classes in Pune",
   description:
-    "Exabyte Academy is a coaching institute helping students build strong academic foundations and achieve their goals.",
+    "Hands-on robotics and STEM classes for kids in Pune, and Aurolynx learning kits.",
+};
+
+// Tells search engines who runs the site and where.
+const organisation = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Bund Garden",
+    addressLocality: "Pune",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  areaServed: "Pune",
+  sameAs: site.socialLinks
+    .filter((link) => link.label !== "WhatsApp")
+    .map((link) => link.href),
 };
 
 export default function RootLayout({ children }) {
@@ -30,6 +54,7 @@ export default function RootLayout({ children }) {
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-body">
+        <JsonLd data={organisation} />
         {site.christmas && <ChristmasSnowOverlay />}
         <EnquiryModalProvider>
           <Header />

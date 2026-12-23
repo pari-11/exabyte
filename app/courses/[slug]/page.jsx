@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FaCheckCircle, FaWhatsapp } from "react-icons/fa";
 import Section from "@/components/ui/Section";
@@ -18,10 +20,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const course = courses.find((item) => item.slug === slug);
-  return {
+  return pageMetadata({
     title: `${course.name} Syllabus | Exabyte Academy`,
     description: `What students learn in the ${course.name} class at Exabyte Academy, step by step.`,
-  };
+    path: `/courses/${course.slug}/`,
+  });
 }
 
 export default async function SyllabusPage({ params }) {
@@ -31,6 +34,16 @@ export default async function SyllabusPage({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: course.name,
+          description: course.longDescription,
+          url: `${site.url}/courses/${course.slug}/`,
+          provider: { "@type": "EducationalOrganization", name: site.name, url: site.url },
+        }}
+      />
       <Section
         background="none"
         className="hero-gradient overflow-hidden text-white"

@@ -1,13 +1,15 @@
+import { pageMetadata } from "@/lib/seo";
 import { FaInstagram } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
 import { DEMO_TYPE } from "@/lib/enquiryTypes";
 
-export const metadata = {
-  title: "Robotics Summer Camp | Exabyte Academy",
+export const metadata = pageMetadata({
+  title: "Robotics Summer Camp in Pune | Exabyte Academy",
   description:
-    "Exabyte Academy's Robotics Summer Camp — details coming soon.",
-};
+    "A hands-on robotics summer camp for kids in Pune. See moments from our camps and enquire about joining.",
+  path: "/robotics-summer-camp/",
+});
 
 // `embed: false` is for a reel Instagram will not show inside another site;
 // it gets a card that opens Instagram instead.

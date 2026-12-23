@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { FaListUl } from "react-icons/fa";
 import Section from "@/components/ui/Section";
@@ -7,11 +8,12 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import { courses, formats } from "@/data/courses";
 import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
 
-export const metadata = {
-  title: "Classes | Exabyte Academy",
+export const metadata = pageMetadata({
+  title: "Robotics & Technical Writing Classes in Pune | Exabyte Academy",
   description:
-    "Explore Robotics and Technical Writing classes at Exabyte Academy, available as Personal Mentoring, Community Learning, and Academy Classroom sessions.",
-};
+    "Robotics and Technical Writing classes in Pune: personal mentoring at home, group sessions for schools and societies, and our Bund Garden classroom.",
+  path: "/courses/",
+});
 
 export default function CoursesPage() {
   return (

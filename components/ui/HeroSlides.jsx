@@ -148,7 +148,10 @@ export default function HeroSlides({ slides, children }) {
         {/* Headline layer: all slides share one grid cell, so the height is
             that of the tallest one. */}
         <div className="grid overflow-hidden">
-          {slides.map((slide, i) => (
+          {slides.map((slide, i) => {
+            // one main heading per page, for search engines and screen readers
+            const Heading = i === 0 ? "h1" : "h2";
+            return (
             <div
               key={slide.title}
               className="col-start-1 row-start-1"
@@ -156,9 +159,9 @@ export default function HeroSlides({ slides, children }) {
               aria-hidden={i !== current}
             >
               <div className="mx-auto flex h-full max-w-6xl flex-col px-4 sm:px-6">
-                <h1 className="font-heading text-4xl sm:text-5xl font-semibold max-w-3xl leading-[1.15]">
+                <Heading className="font-heading text-4xl sm:text-5xl font-semibold max-w-3xl leading-[1.15]">
                   {slide.title}
-                </h1>
+                </Heading>
                 <p className="relative z-10 mb-1 mt-3 max-w-xl text-lg text-white/90 lg:mb-0">
                   {slide.text}
                 </p>
@@ -201,7 +204,8 @@ export default function HeroSlides({ slides, children }) {
                 )}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Fixed content: does not move between slides. */}
