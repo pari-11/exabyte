@@ -18,18 +18,24 @@ const heroSlides = [
   {
     background:
       'url("/images/slideshow/kits-teal.jpg") right center / auto 100% no-repeat, linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%)',
+    phoneBackground:
+      'url("/images/slideshow/kits-teal.jpg") 70% center / auto 135% no-repeat, #013a3a',
     title: "Original learning kits for curious young minds",
     text: "Aurolynx kits, designed in-house, turn electronics and robotics into hands-on experiments your child can try at home.",
   },
   {
     background:
       'url("/images/slideshow/classes-room.jpg") right center / auto 100% no-repeat, linear-gradient(135deg, #1b2c58 0%, #18284f 50%, #14234a 100%)',
+    phoneBackground:
+      'url("/images/slideshow/classes-room.jpg") center 35% / cover no-repeat',
     title: "Classes where every child learns by doing",
     text: "Friendly, hands-on sessions led by experienced mentors, with real circuits and real projects in every class.",
   },
   {
     background:
       'url("/images/slideshow/aurolynx-stall.jpg") right center / cover',
+    phoneBackground:
+      'url("/images/slideshow/aurolynx-stall.jpg") 100% 12% / 290% auto no-repeat',
     title: "Real experiments, real excitement",
     text: "From torch-making challenges to circuits and robot cars, Aurolynx puts hands-on learning in children\'s hands.",
   },

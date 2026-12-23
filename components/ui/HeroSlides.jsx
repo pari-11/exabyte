@@ -6,6 +6,19 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 const INTERVAL_MS = 5000;
 const SLIDE_MS = 700;
 
+// The colour fade of a slide's background, without its picture.
+function backdrop(slide) {
+  const i = slide.background.indexOf("linear-gradient");
+  return i === -1 ? "#0f2a5e" : slide.background.slice(i);
+}
+
+// The same background with the picture centred, for the phone picture block.
+function phonePicture(slide) {
+  return (slide.phoneBackground ?? slide.background)
+    .replace("right center / auto 100%", "center / contain")
+    .replace("right center / cover", "center / cover");
+}
+
 // A hero whose picture AND headline slide away together to the left, while
 // `children` (the fixed buttons) stay put on top. Each slide is
 // { background, title, text } where `background` is a CSS `background` value
@@ -107,21 +120,17 @@ export default function HeroSlides({ slides, children }) {
       {/* Picture layer */}
       <div className="absolute inset-0 bg-ink" aria-hidden="true">
         {slides.map((slide, i) => (
-          <div
-            key={slide.title}
-            className="absolute inset-0"
-            style={{ ...slideStyle(i), background: slide.background }}
-          />
+          <div key={slide.title}>
+            <div
+              className="absolute inset-0 hidden lg:block"
+              style={{ ...slideStyle(i), background: slide.background }}
+            />
+            <div
+              className="absolute inset-0 lg:hidden"
+              style={{ ...slideStyle(i), background: backdrop(slide) }}
+            />
+          </div>
         ))}
-        {/* Phones only: a soft dark fade behind the words, so they stay
-            readable when the picture runs under them. */}
-        <div
-          className="absolute inset-0 lg:hidden"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(0,12,24,0.7) 0%, rgba(0,12,24,0.45) 45%, rgba(0,12,24,0.1) 100%)",
-          }}
-        />
       </div>
 
       <div className="relative z-10 w-full pb-24 pt-10 sm:py-14 lg:pb-16 lg:pt-8">
@@ -142,6 +151,13 @@ export default function HeroSlides({ slides, children }) {
                 <p className="mt-3 max-w-xl text-lg text-white/90">
                   {slide.text}
                 </p>
+                {/* Phones: the picture gets its own block under the words. */}
+                <div
+                  className="mt-5 h-52 rounded-2xl shadow-lg sm:h-64 lg:hidden"
+                  style={{ background: phonePicture(slide) }}
+                  role="img"
+                  aria-label=""
+                />
               </div>
             </div>
           ))}
