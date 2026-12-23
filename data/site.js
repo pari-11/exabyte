@@ -6,10 +6,12 @@ export const site = {
   // Set it to false to go back to normal.
   christmas: true,
   name: "Exabyte Academy",
+  // The live address, used in the sitemap.
+  url: "https://exabyte-academy.in",
   tagline: "Learn. Build. Innovate.",
   phone: "+91 90759 42631",
   footerPhones: ["+91 90759 42631", "+91 98508 81431"],
-  email: "info@exabyteacademy.com",
+  email: "info@exabyte-academy.in",
   navLinks: [
     { label: "Classes", href: "/courses" },
     { label: "Summer Camp", href: "/robotics-summer-camp" },

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import {
   FaProjectDiagram,
   FaUsers,
@@ -11,11 +12,12 @@ import EnquiryTriggerButton from "@/components/enquiry/EnquiryTriggerButton";
 import { DEMO_TYPE } from "@/lib/enquiryTypes";
 import SectionDivider from "@/components/ui/SectionDivider";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About | Exabyte Academy",
   description:
-    "Learn about Exabyte Academy — a Pune-based institute teaching practical, project-based technology skills through Robotics and STEM.",
-};
+    "Exabyte Academy is a Pune-based institute teaching practical, project-based technology skills through robotics and STEM.",
+  path: "/about/",
+});
 
 const reasons = [
   {

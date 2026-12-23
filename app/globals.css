@@ -87,6 +87,7 @@ body {
 
 /* Sliding hero: soft shadow keeps text crisp over the photos. */
 .hero-slides h1,
+.hero-slides h2,
 .hero-slides p {
   text-shadow: 0 2px 10px rgba(0, 10, 40, 0.55);
 }
@@ -108,7 +109,7 @@ body {
       rgba(90, 10, 65, 0.4) 55%,
       rgba(120, 20, 85, 0.32) 100%
     ),
-    url("/images/bg-3.png");
+    url("/images/bg-3.jpg");
   background-size: cover;
   background-position: center;
   pointer-events: none;

@@ -1,8 +1,11 @@
+import JsonLd from "@/components/JsonLd";
+import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Section from "@/components/ui/Section";
 import KitGuide from "@/components/ui/KitGuide";
 import ProductGallery from "@/components/ui/ProductGallery";
-import KitPrice from "@/components/ui/KitPrice";
+import KitPrice, { kitPrice } from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import { kits, kitAudience } from "@/data/kits";
 import { kitGuides } from "@/data/kitGuides";
@@ -17,10 +20,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const kit = kits.find((item) => item.slug === slug);
-  return {
+  return pageMetadata({
     title: `${kit.name} | Aurolynx | Exabyte Academy`,
     description: kit.description,
-  };
+    path: `/aurolynx/${kit.slug}/`,
+    image: { url: kit.thumb, alt: kit.name },
+  });
 }
 
 export default async function KitPage({ params }) {
@@ -30,6 +35,22 @@ export default async function KitPage({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: kit.name,
+          description: kit.description,
+          image: kit.photos.map((photo) => `${site.url}${photo.src}`),
+          brand: { "@type": "Brand", name: "Aurolynx" },
+          offers: {
+            "@type": "Offer",
+            price: kitPrice(kit),
+            priceCurrency: "INR",
+            url: `${site.url}/aurolynx/${kit.slug}/`,
+          },
+        }}
+      />
       <Section background="white">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-navy/60">
           <Link href="/aurolynx/kits" className="hover:underline">

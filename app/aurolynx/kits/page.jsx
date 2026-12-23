@@ -1,3 +1,4 @@
+import { kitsImage, pageMetadata } from "@/lib/seo";
 import SnowCap from "@/components/home/SnowCap";
 import SnowDrift from "@/components/home/SnowDrift";
 import Link from "next/link";
@@ -17,11 +18,13 @@ const defaultCardImage = {
   alt: "Aurolynx Robotics & STEM Learning Kit box",
 };
 
-export const metadata = {
-  title: "Our Learning Kits | Aurolynx",
+export const metadata = pageMetadata({
+  title: "Robotics & Electronics Kits for Kids | Aurolynx",
   description:
-    "Aurolynx — robotics and STEM learning kits that turn scientific concepts into hands-on experiences. From Exabyte Academy.",
-};
+    "Aurolynx learning kits: electricity, 7 segment display, electronic components and robot car. See prices and order on WhatsApp.",
+  path: "/aurolynx/kits/",
+  image: kitsImage,
+});
 
 const xmas = site.christmas;
 
@@ -32,9 +35,9 @@ export default function AurolynxKitsPage() {
         <p className="text-sm font-medium uppercase text-rose">
           Explore. Experiment. Innovate.
         </p>
-        <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
+        <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
           Our Learning Kits
-        </h2>
+        </h1>
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kits.map((kit, i) => (
             <InViewCard

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import CountUp from "@/components/ui/CountUp";
 import Link from "next/link";
 import { FaRobot, FaCheckCircle, FaUsers, FaChalkboardTeacher, FaTools, FaBullhorn, FaGraduationCap, FaAward } from "react-icons/fa";
@@ -9,6 +10,7 @@ import { DEMO_TYPE } from "@/lib/enquiryTypes";
 import SectionDivider from "@/components/ui/SectionDivider";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import HomeHero from "@/components/home/HomeHero";
+import Faq from "@/components/home/Faq";
 import CardSnow from "@/components/home/CardSnow";
 import GoldFlake from "@/components/home/GoldFlake";
 import SnowDrift from "@/components/home/SnowDrift";
@@ -123,11 +125,12 @@ const panelTones = {
   peach: { panel: "bg-peach-soft", circle: "bg-white text-peach-deep", link: "text-peach-deep" },
 };
 
-export const metadata = {
-  title: "Exabyte Academy | Learn. Build. Innovate.",
+export const metadata = pageMetadata({
+  title: "Robotics & STEM Classes for Kids in Pune | Exabyte Academy",
   description:
-    "Exabyte Academy helps students build strong foundations in Robotics and STEM through personal mentoring, community learning, and academy classroom formats.",
-};
+    "Hands-on robotics and STEM classes for kids across Pune, at home, in schools and societies, or at our Bund Garden classroom.",
+  path: "/",
+});
 
 export default function Home() {
   return (
@@ -539,6 +542,8 @@ export default function Home() {
         </div>
         {site.christmas && <SnowDrift />}
       </Section>
+
+      <Faq />
 
       <Section
         background="none"

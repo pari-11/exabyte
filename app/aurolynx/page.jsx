@@ -1,3 +1,4 @@
+import { kitsImage, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   FaBolt,
@@ -21,11 +22,13 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import { kitAudience } from "@/data/kits";
 import { site } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Aurolynx Robotics & STEM Learning Kits | Exabyte Academy",
   description:
-    "Aurolynx makes hands-on electricity, electronics and robotics learning kits, from Exabyte Academy.",
-};
+    "Aurolynx hands-on electricity, electronics and robotics learning kits for kids, from Exabyte Academy.",
+  path: "/aurolynx/",
+  image: kitsImage,
+});
 
 const steps = [
   {

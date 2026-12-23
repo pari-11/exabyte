@@ -1,14 +1,16 @@
+import { pageMetadata } from "@/lib/seo";
 import { FaPhone, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import Card from "@/components/ui/Card";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { site } from "@/data/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact | Exabyte Academy",
   description:
-    "Get in touch with Exabyte Academy — send a class enquiry or find our phone and email.",
-};
+    "Contact Exabyte Academy in Pune about robotics and STEM classes at home, in schools, in societies or at our Bund Garden classroom.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
