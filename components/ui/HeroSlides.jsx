@@ -113,9 +113,18 @@ export default function HeroSlides({ slides, children }) {
             style={{ ...slideStyle(i), background: slide.background }}
           />
         ))}
+        {/* Phones only: a soft dark fade behind the words, so they stay
+            readable when the picture runs under them. */}
+        <div
+          className="absolute inset-0 lg:hidden"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,12,24,0.7) 0%, rgba(0,12,24,0.45) 45%, rgba(0,12,24,0.1) 100%)",
+          }}
+        />
       </div>
 
-      <div className="relative z-10 w-full py-12 sm:py-14 lg:pb-16 lg:pt-8">
+      <div className="relative z-10 w-full pb-24 pt-10 sm:py-14 lg:pb-16 lg:pt-8">
         {/* Headline layer: all slides share one grid cell, so the height is
             that of the tallest one. */}
         <div className="grid overflow-hidden">
@@ -146,7 +155,7 @@ export default function HeroSlides({ slides, children }) {
 
       {count > 1 && (
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-14 z-20 mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 sm:px-6"
+          className="pointer-events-none absolute inset-x-0 bottom-4 z-20 sm:bottom-14 mx-auto flex max-w-6xl items-center justify-end gap-4 px-4 sm:px-6"
           role="group"
           aria-label="Slideshow controls"
         >
