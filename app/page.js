@@ -11,6 +11,8 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import HomeHero from "@/components/home/HomeHero";
 import Faq from "@/components/home/Faq";
+import CommunitySection from "@/components/community/CommunitySection";
+import CommunityPopup from "@/components/community/CommunityPopup";
 import CardSnow from "@/components/home/CardSnow";
 import GoldFlake from "@/components/home/GoldFlake";
 import SnowDrift from "@/components/home/SnowDrift";
@@ -543,6 +545,8 @@ export default function Home() {
         {site.christmas && <SnowDrift />}
       </Section>
 
+      <CommunitySection />
+
       <Faq />
 
       <Section
@@ -564,6 +568,8 @@ export default function Home() {
           </Button>
         </div>
       </Section>
+
+      <CommunityPopup />
     </main>
   );
 }

@@ -59,6 +59,7 @@ export default function Header() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 flex items-center justify-between h-20">
         <Link
           href={isAurolynx ? "/aurolynx" : "/"}
+          aria-label={isAurolynx ? "Aurolynx" : site.name}
           className="flex items-center gap-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           {isAurolynx ? (
@@ -82,12 +83,26 @@ export default function Header() {
               </span>
             </>
           ) : (
-            <span className="flex flex-col whitespace-nowrap leading-tight">
-              <span className="font-heading text-xl font-semibold text-ink">
-                {site.name}
+            <>
+              <img
+                src="/images/exabyte-mark.png"
+                alt=""
+                className="h-10 w-auto sm:h-12"
+              />
+              {/* The logo's own lettering, as on the Aurolynx pages. Tablets
+                  only have room for the emblem beside the menu. */}
+              <span className="flex flex-col gap-1 whitespace-nowrap md:hidden lg:flex">
+                <img
+                  src="/images/exabyte-wordmark.png"
+                  alt={site.name}
+                  className="h-4 w-auto self-start"
+                />
+                <span className="text-[10px] font-medium uppercase tracking-widest text-[#0b1d52]">
+                  Explore <span className="text-[#f2a31b]">•</span> Develop{" "}
+                  <span className="text-[#f2a31b]">•</span> Evolve
+                </span>
               </span>
-              <span className="text-xs text-navy/70">{site.tagline}</span>
-            </span>
+            </>
           )}
         </Link>
 
@@ -174,14 +189,6 @@ export default function Header() {
               Enquire Now
             </button>
           )}
-          <a
-            href={site.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`rounded-md border border-line px-5 py-2.5 text-center font-body text-sm font-medium text-navy hover:bg-sky ${ring}`}
-          >
-            Chat on WhatsApp
-          </a>
         </div>
       )}
       {site.christmas && (

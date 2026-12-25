@@ -32,6 +32,9 @@ export default function CoursesPage() {
             creativity, and confidence — inspiring
             curiosity and preparing students for whatever comes next.
           </p>
+          <EnquiryTriggerButton variant="secondary" className="mt-6 w-full sm:w-auto">
+            Enquire Now
+          </EnquiryTriggerButton>
         </div>
       </Section>
 
@@ -75,6 +78,9 @@ export default function CoursesPage() {
                   <FaListUl size={18} aria-hidden="true" />
                   View syllabus
                 </Link>
+                <EnquiryTriggerButton course={course.slug} className="mt-3 w-full">
+                  Enquire Now
+                </EnquiryTriggerButton>
                 </div>
               </Card>
             );

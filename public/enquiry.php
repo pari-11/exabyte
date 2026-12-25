@@ -375,11 +375,10 @@ function send_confirmation(array $data, array $meta, array $config)
 {
     $typeName = type_name($meta, str($data, 'format'));
     $courseName = course_name($meta, str($data, 'course'));
-    $isDemo = str($data, 'format') === $meta['demoType'];
 
     $html = '<h2>Thanks for reaching out, ' . esc(str($data, 'fullName')) . '!</h2>' . "\n"
         . '<p>' . "\n"
-        . '  We\'ve received your ' . esc($isDemo ? 'demo request' : 'enquiry') . "\n"
+        . '  We\'ve received your ' . 'enquiry' . "\n"
         . ($courseName ? ' for <strong>' . esc($courseName) . '</strong>' : '') . "\n"
         . '  (' . esc($typeName) . ') and will get back to you soon.' . "\n"
         . '</p>' . "\n"

@@ -201,7 +201,7 @@ export default async function SyllabusPage({ params }) {
           Want to see it in action?
         </h2>
         <p className="mt-3 text-white/90 max-w-xl mx-auto">
-          Book a free demo, or message us for more details.
+          Enquire now, or message us for more details.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
           <EnquiryTriggerButton

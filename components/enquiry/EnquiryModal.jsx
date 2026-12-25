@@ -12,7 +12,7 @@ const DEFAULT_TYPE = enquiryTypeOptions[0].slug;
 
 const MODAL_COPY = {
   "personal-mentoring": {
-    heading: "Personal Mentoring Enquiry",
+    heading: "Enquire Now",
     description:
       "One-to-one sessions at your doorstep. Tell us about the student and we'll follow up.",
   },
@@ -27,9 +27,9 @@ const MODAL_COPY = {
       "Would you like to visit Exabyte Academy, explore our robotics lab, meet our mentors, and understand our learning environment? Book your visit below.",
   },
   [DEMO_TYPE]: {
-    heading: "Book a Free Demo",
+    heading: "Enquire Now",
     description:
-      "Tell us a bit about the student and we'll set up a free demo session.",
+      "Tell us a bit about the student and we'll get back to you.",
   },
 };
 

@@ -33,9 +33,9 @@ const faqs = [
       "Robotics is offered as Personal Mentoring, Community Learning and Academy Classroom. Technical Writing is currently available as Personal Mentoring only.",
   },
   {
-    question: "Can we try a class first?",
+    question: "How can we find out more?",
     answer:
-      "Yes. You can book a free demo: send us an enquiry or message us on WhatsApp.",
+      "Enquire now, or message us on WhatsApp.",
   },
   {
     question: "How do I order an Aurolynx kit?",
