@@ -49,6 +49,12 @@ export const site = {
       href: "https://wa.me/919075942631?text=Hi%2C%20I%20would%20like%20to%20enquire%20about...",
     },
   ],
+  // Community invite links: paste them between the quotes. A button stays
+  // hidden on the live site until its link is filled in.
+  community: {
+    whatsapp: "https://chat.whatsapp.com/BMAZD0w0hTQLm5E6QIpv1J",
+    facebook: "https://www.facebook.com/share/g/14u6xHXoTf4/",
+  },
   whatsappLink:
     "https://wa.me/919075942631?text=Hi%2C%20I%20would%20like%20to%20enquire%20about...",
 };

@@ -6,6 +6,8 @@ import Button from "@/components/ui/Button";
 import { validateEnquiry, isValid, coursesForType } from "@/lib/validation";
 import { buildEnquiryMessage } from "@/lib/enquiryWhatsApp";
 import { whatsappUrl } from "@/data/site";
+import CommunityButtons from "@/components/community/CommunityLinks";
+import { communityLinks } from "@/lib/community";
 import {
   DEMO_TYPE,
   enquiryTypeOptions,
@@ -17,10 +19,10 @@ import {
 } from "@/lib/enquiryTypes";
 
 const SUBMIT_LABELS = {
-  "personal-mentoring": "Send Enquiry",
-  "community-learning": "Book Group Session",
-  "academy-classroom": "Schedule Visit",
-  [DEMO_TYPE]: "Book a Free Demo",
+  "personal-mentoring": "Enquire Now",
+  "community-learning": "Enquire Now",
+  "academy-classroom": "Enquire Now",
+  [DEMO_TYPE]: "Enquire Now",
 };
 
 function fieldOrderForType(type) {
@@ -286,6 +288,14 @@ export default function EnquiryFormCore({
             Send another enquiry
           </Button>
         </div>
+        {communityLinks.length > 0 && (
+          <div className="mt-6 border-t border-line pt-5">
+            <p className="text-sm font-semibold text-ink">
+              Join our community for exciting updates
+            </p>
+            <CommunityButtons className="mt-3" />
+          </div>
+        )}
       </div>
     );
   }

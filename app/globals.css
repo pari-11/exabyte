@@ -316,3 +316,26 @@ body {
       linear-gradient(to bottom, #002526 0%, #002828 20%, #002727 40%, #002627 50%, #002325 60%, #002122 70%, #001b1b 79%, #002a29 83%, #003130 88%, #023b3b 92%, #013d3d 100%);
   }
 }
+
+/* Community popup: slides up, then the robot gives a small bounce. */
+@media (prefers-reduced-motion: no-preference) {
+  .community-pop {
+    animation: community-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .community-bot {
+    animation: community-bounce 0.7s ease-in-out 0.5s 3;
+  }
+}
+
+@keyframes community-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.95);
+  }
+}
+
+@keyframes community-bounce {
+  50% {
+    transform: translateY(-6px) rotate(-6deg);
+  }
+}

@@ -101,6 +101,24 @@ export default function HeroSlides({ slides, children }) {
     return () => clearInterval(id);
   }, [loaded, paused, reduceMotion, count, next]);
 
+  // Phones have no arrows: a sideways swipe changes the slide instead.
+  const touchStart = useRef(null);
+  const onTouchStart = (e) => {
+    const { clientX, clientY } = e.touches[0];
+    touchStart.current = e.touches.length === 1 ? { x: clientX, y: clientY } : null;
+  };
+  const onTouchEnd = (e) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || count < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    // ignore taps and up-and-down scrolling
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) next();
+    else prev();
+  };
+
   // Where a slide sits: the current one, the incoming one, or hidden.
   const slideStyle = (i) => {
     let x = null;
@@ -115,9 +133,11 @@ export default function HeroSlides({ slides, children }) {
 
   return (
     <section
-      className="hero-slides relative flex items-center overflow-hidden text-white lg:h-[min(calc(100svh-5rem),33rem)] lg:min-h-[28rem]"
+      className="hero-slides relative flex touch-pan-y items-center overflow-hidden text-white lg:h-[min(calc(100svh-5rem),33rem)] lg:min-h-[28rem]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {/* Picture layer. On phones it runs 6rem past the bottom of the hero and is
           clipped there: that trims the empty space without resizing or moving
@@ -236,26 +256,25 @@ export default function HeroSlides({ slides, children }) {
               />
             ))}
           </div>
-          <div className="pointer-events-auto flex gap-2">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white transition-colors hover:bg-black/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <FaChevronLeft size={14} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next slide"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-black/35 text-white transition-colors hover:bg-black/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <FaChevronRight size={14} aria-hidden="true" />
-            </button>
-          </div>
         </div>
       )}
+
+      {/* Arrows sit at the two sides, faint until pointed at or tabbed to. */}
+      {count > 1 &&
+        [
+          { label: "Previous slide", onClick: prev, Icon: FaChevronLeft, side: "left-0 rounded-r-full xl:left-3 xl:rounded-full" },
+          { label: "Next slide", onClick: next, Icon: FaChevronRight, side: "right-0 rounded-l-full xl:right-3 xl:rounded-full" },
+        ].map(({ label, onClick, Icon, side }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={onClick}
+            aria-label={label}
+            className={`absolute top-1/2 z-20 hidden h-12 w-6 -translate-y-1/2 sm:flex items-center justify-center xl:h-10 xl:w-10 bg-black/35 text-white opacity-40 transition hover:bg-black/55 hover:opacity-100 focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white ${side}`}
+          >
+            <Icon size={14} aria-hidden="true" />
+          </button>
+        ))}
     </section>
   );
 }
