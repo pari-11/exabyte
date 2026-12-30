@@ -3,12 +3,13 @@ import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Section from "@/components/ui/Section";
+import Countdown from "@/components/sale/Countdown";
 import SaveTag from "@/components/sale/SaveTag";
 import ProductGallery from "@/components/ui/ProductGallery";
 import KitPrice, { kitPrice } from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import { kits, kitAudience } from "@/data/kits";
-import { kitGuides } from "@/data/kitGuides";
+import { kitTopics } from "@/data/kitTopics";
 
 // Static export: one page is written for each kit, and nothing else exists.
 export const dynamicParams = false;
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }) {
 export default async function KitPage({ params }) {
   const { slug } = await params;
   const kit = kits.find((item) => item.slug === slug);
-  const guide = kitGuides[kit.slug];
+  const topics = kitTopics[kit.slug];
 
   return (
     <main>
@@ -77,6 +78,7 @@ export default async function KitPage({ params }) {
               <KitPrice kit={kit} />
               <SaveTag kit={kit} />
             </p>
+            <Countdown className="mt-4 w-fit text-center text-[#8f1f2b]" />
             <OrderButton kit={kit} className="mt-4 w-full sm:w-auto" />
             <p className="mt-2 text-sm text-navy/60">
               We will confirm your order and payment on WhatsApp.
@@ -87,21 +89,33 @@ export default async function KitPage({ params }) {
             <p className="mt-4 text-sm text-navy/60">
               For {kitAudience.join(" · ")}
             </p>
-            {guide && (
-              <>
-                <h2 className="mt-6 border-t border-line pt-4 font-semibold text-ink">
-                  What you will explore
-                </h2>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-navy/80">
-                  {guide.map((section) => (
-                    <li key={section.title}>{section.title}</li>
-                  ))}
-                </ul>
-              </>
-            )}
           </div>
         </div>
 
+
+        {topics && (
+          <div className="mt-14">
+            <h2 className="text-center font-heading text-2xl font-semibold text-ink sm:text-3xl">
+              What you will explore
+            </h2>
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+              {topics.map(({ icon: Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="flex flex-col items-center rounded-2xl border border-peach-line bg-gradient-to-b from-peach-soft to-white p-4 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md sm:p-6"
+                >
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#14224d] text-[#ffd166] sm:h-14 sm:w-14">
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-3 font-heading text-base font-semibold leading-snug text-ink sm:text-lg">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-sm text-navy/80">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Section>
     </main>
   );

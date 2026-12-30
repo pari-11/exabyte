@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 import InViewCard from "@/components/ui/InViewCard";
 import PartyPopper from "@/components/sale/PartyPopper";
 import { biggestSaving } from "@/lib/sale";
+import Countdown from "@/components/sale/Countdown";
 import SaveTag from "@/components/sale/SaveTag";
 import KitPrice from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
@@ -58,6 +59,7 @@ export default function AurolynxKitsPage() {
             <PartyPopper className="h-10 w-10 -scale-x-100 sm:h-16 sm:w-16" />
           </div>
         )}
+        <Countdown className="mt-6 text-center text-[#8f1f2b]" />
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kits.map((kit, i) => (
             <InViewCard

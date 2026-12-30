@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import Script from "next/script";
 import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
@@ -63,6 +64,15 @@ export default function RootLayout({ children }) {
           {children}
           <Footer />
         </EnquiryModalProvider>
+        {/* Cloudflare Web Analytics: counts visits without cookies. Left out
+            while developing, so test visits are not counted. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "1e58cf26251145688cbc5375810c399d"}'
+          />
+        )}
       </body>
     </html>
   );
