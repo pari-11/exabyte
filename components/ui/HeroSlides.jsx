@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FaCheck, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 const INTERVAL_MS = 5000;
@@ -119,6 +121,14 @@ export default function HeroSlides({ slides, children }) {
     else prev();
   };
 
+  // A slide with an `href` can be clicked anywhere; buttons and links on top of
+  // it keep doing their own thing.
+  const router = useRouter();
+  const href = slides[current].href;
+  const onClick = (e) => {
+    if (href && !e.target.closest("a, button")) router.push(href);
+  };
+
   // Where a slide sits: the current one, the incoming one, or hidden.
   const slideStyle = (i) => {
     let x = null;
@@ -133,9 +143,10 @@ export default function HeroSlides({ slides, children }) {
 
   return (
     <section
-      className="hero-slides relative flex touch-pan-y items-center overflow-hidden text-white lg:h-[min(calc(100svh-5rem),33rem)] lg:min-h-[28rem]"
+      className={`hero-slides ${href ? "cursor-pointer" : ""} relative flex touch-pan-y items-center overflow-hidden text-white lg:h-[min(calc(100svh-5rem),33rem)] lg:min-h-[28rem]`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onClick={onClick}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -180,7 +191,14 @@ export default function HeroSlides({ slides, children }) {
             >
               <div className="mx-auto flex h-full max-w-6xl flex-col px-4 sm:px-6">
                 <Heading className="font-heading text-4xl sm:text-5xl font-semibold max-w-3xl leading-[1.15]">
-                  {slide.title}
+                  {/* the same link for keyboards and screen readers */}
+                  {slide.href ? (
+                    <Link href={slide.href} tabIndex={i === current ? undefined : -1}>
+                      {slide.title}
+                    </Link>
+                  ) : (
+                    slide.title
+                  )}
                 </Heading>
                 <p className="relative z-10 mb-1 mt-3 max-w-xl text-lg text-white/90 lg:mb-0">
                   {slide.text}

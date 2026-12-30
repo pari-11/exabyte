@@ -6,6 +6,9 @@ import { FaChevronRight } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import { site } from "@/data/site";
 import InViewCard from "@/components/ui/InViewCard";
+import PartyPopper from "@/components/sale/PartyPopper";
+import { biggestSaving } from "@/lib/sale";
+import SaveTag from "@/components/sale/SaveTag";
 import KitPrice from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
 import SectionDivider from "@/components/ui/SectionDivider";
@@ -38,6 +41,23 @@ export default function AurolynxKitsPage() {
         <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-semibold text-ink">
           Our Learning Kits
         </h1>
+        {site.discountActive && (
+          <div className="mt-4 flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#8f1f2b] via-[#c8323c] to-[#8f1f2b] px-4 py-5 text-center text-white shadow-lg sm:gap-8">
+            <PartyPopper className="h-10 w-10 sm:h-16 sm:w-16" />
+            <div>
+              <p className="font-heading text-2xl font-bold uppercase tracking-wide text-[#ffe08a] sm:text-4xl">
+                Year-End Sale
+              </p>
+              <p className="mt-1 font-heading text-base font-semibold sm:text-xl">
+                Big ideas, smaller prices!
+              </p>
+              <p className="mt-1 text-sm text-white/90 sm:text-base">
+                Save up to {biggestSaving} on learning kits · Limited period offer
+              </p>
+            </div>
+            <PartyPopper className="h-10 w-10 -scale-x-100 sm:h-16 sm:w-16" />
+          </div>
+        )}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {kits.map((kit, i) => (
             <InViewCard
@@ -105,13 +125,16 @@ export default function AurolynxKitsPage() {
                   xmas ? "border-[#2a3a72]" : "border-peach-line"
                 }`}
               >
-                <p
-                  className={`text-lg font-semibold ${
-                    xmas ? "text-white" : "text-ink"
-                  }`}
-                >
-                  <KitPrice kit={kit} onDark={xmas} />
-                </p>
+                <div>
+                  <p
+                    className={`text-lg font-semibold ${
+                      xmas ? "text-white" : "text-ink"
+                    }`}
+                  >
+                    <KitPrice kit={kit} onDark={xmas} />
+                  </p>
+                  <SaveTag kit={kit} className="mt-1" />
+                </div>
                 <OrderButton kit={kit} label="Order" compact />
               </div>
             </InViewCard>

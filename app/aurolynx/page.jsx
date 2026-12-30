@@ -17,6 +17,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import Section from "@/components/ui/Section";
+import PartyPopper from "@/components/sale/PartyPopper";
 import Button from "@/components/ui/Button";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kitAudience } from "@/data/kits";
@@ -84,6 +85,12 @@ export default function AurolynxHomePage() {
           words. Backgrounds are in globals.css (.kits-hero). */}
       <Section background="none" className="kits-hero relative overflow-hidden text-white">
         <div className="relative z-10 max-w-2xl">
+          {site.discountActive && (
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#c8323c] px-4 py-1.5 font-heading text-sm font-bold uppercase tracking-wide text-white shadow">
+              <PartyPopper className="h-6 w-6" />
+              Year-End Sale is on
+            </p>
+          )}
           <p className="text-sm font-semibold uppercase tracking-widest text-[#ffc55c]">
             Tech innovators · Shaping future minds
           </p>
