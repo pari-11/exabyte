@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Section from "@/components/ui/Section";
-import KitGuide from "@/components/ui/KitGuide";
+import SaveTag from "@/components/sale/SaveTag";
 import ProductGallery from "@/components/ui/ProductGallery";
 import KitPrice, { kitPrice } from "@/components/ui/KitPrice";
 import OrderButton from "@/components/ui/OrderButton";
@@ -68,8 +68,14 @@ export default async function KitPage({ params }) {
             <h1 className="mt-1 font-heading text-3xl font-semibold text-ink">
               {kit.name}
             </h1>
-            <p className="mt-3 text-3xl font-semibold text-ink">
+            {site.discountActive && (
+              <p className="mt-3 inline-block rounded-md bg-[#8f1f2b] px-3 py-1 font-heading text-sm font-bold uppercase tracking-wide text-[#ffe08a]">
+                Year-End Sale · Limited period offer
+              </p>
+            )}
+            <p className="mt-3 flex flex-wrap items-center gap-3 text-3xl font-semibold text-ink">
               <KitPrice kit={kit} />
+              <SaveTag kit={kit} />
             </p>
             <OrderButton kit={kit} className="mt-4 w-full sm:w-auto" />
             <p className="mt-2 text-sm text-navy/60">
@@ -96,14 +102,6 @@ export default async function KitPage({ params }) {
           </div>
         </div>
 
-        {guide && (
-          <div className="mx-auto mt-14 max-w-3xl">
-            <h2 className="mb-2 font-heading text-2xl font-semibold text-ink">
-              Instructions
-            </h2>
-            <KitGuide sections={guide} />
-          </div>
-        )}
       </Section>
     </main>
   );

@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, saleImage } from "@/lib/seo";
 import CountUp from "@/components/ui/CountUp";
 import Link from "next/link";
 import { FaRobot, FaCheckCircle, FaUsers, FaChalkboardTeacher, FaTools, FaBullhorn, FaGraduationCap, FaAward } from "react-icons/fa";
@@ -11,6 +11,8 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
 import HomeHero from "@/components/home/HomeHero";
 import Faq from "@/components/home/Faq";
+import SaleBanner from "@/components/sale/SaleBanner";
+import SaveTag from "@/components/sale/SaveTag";
 import CommunitySection from "@/components/community/CommunitySection";
 import CommunityPopup from "@/components/community/CommunityPopup";
 import CardSnow from "@/components/home/CardSnow";
@@ -132,6 +134,7 @@ export const metadata = pageMetadata({
   description:
     "Hands-on robotics and STEM classes for kids across Pune, at home, in schools and societies, or at our Bund Garden classroom.",
   path: "/",
+  image: saleImage,
 });
 
 export default function Home() {
@@ -182,6 +185,8 @@ export default function Home() {
           })}
         </dl>
       </section>
+
+      <SaleBanner />
 
       <Section
         background={site.christmas ? "none" : "mist"}
@@ -304,10 +309,10 @@ export default function Home() {
                     corner from tablets up, perched on the top edge on phones. */}
                 <SantaHat className="santa-corner absolute" />
                 <ChristmasCracker
-                  title="Christmas"
+                  title="Year-End"
                   className="mb-4 self-start sm:absolute sm:right-8 sm:top-8 sm:mb-0 sm:rotate-[4deg]"
                 >
-                  Discount!
+                  Sale!
                 </ChristmasCracker>
               </>
             )}
@@ -346,6 +351,7 @@ export default function Home() {
                       <span className="font-semibold text-peach-deep">
                         <KitPrice kit={kit} />
                       </span>
+                      <SaveTag kit={kit} className="mt-1 self-start" />
                     </span>
                   </Link>
                 </li>

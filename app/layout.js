@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { EnquiryModalProvider } from "@/components/enquiry/EnquiryModalProvider";
+import SaleStrip from "@/components/sale/SaleStrip";
 import ChristmasSnowOverlay from "@/components/ChristmasSnowOverlay";
 import { site } from "@/data/site";
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }) {
         {site.christmas && <ChristmasSnowOverlay />}
         <EnquiryModalProvider>
           <Header />
+          <SaleStrip />
           {children}
           <Footer />
         </EnquiryModalProvider>
