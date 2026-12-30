@@ -18,6 +18,7 @@ import {
 } from "react-icons/fa";
 import Section from "@/components/ui/Section";
 import PartyPopper from "@/components/sale/PartyPopper";
+import Countdown from "@/components/sale/Countdown";
 import Button from "@/components/ui/Button";
 import SectionDivider from "@/components/ui/SectionDivider";
 import { kitAudience } from "@/data/kits";
@@ -115,6 +116,7 @@ export default function AurolynxHomePage() {
               <FaArrowRight size={14} aria-hidden="true" />
             </Button>
           </div>
+          <Countdown className="mt-6 w-fit text-center text-white" />
         </div>
       </Section>
 

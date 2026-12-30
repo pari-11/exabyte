@@ -1,0 +1,58 @@
+import {
+  FaArrowRight,
+  FaBan,
+  FaBatteryHalf,
+  FaBolt,
+  FaCalculator,
+  FaCogs,
+  FaExchangeAlt,
+  FaEye,
+  FaFont,
+  FaHandPaper,
+  FaLightbulb,
+  FaMicrochip,
+  FaPuzzlePiece,
+  FaRunning,
+  FaSlidersH,
+  FaSortNumericDown,
+  FaTh,
+  FaToggleOn,
+  FaUnlink,
+  FaVolumeUp,
+} from "react-icons/fa";
+
+// "What you will explore" on each kit page, keyed by the slug in kits.js.
+export const kitTopics = {
+  electricity: [
+    { icon: FaBolt, title: "Build a circuit", text: "Connect a battery and watch a bulb come alive." },
+    { icon: FaToggleOn, title: "Switch it on and off", text: "Find out how a switch controls electricity." },
+    { icon: FaLightbulb, title: "Bulb and LED", text: "Light both and discover how they differ." },
+    { icon: FaUnlink, title: "Open and closed circuits", text: "Break the path and see what happens." },
+    { icon: FaExchangeAlt, title: "Conductors and insulators", text: "Test coins, keys, paper and plastic." },
+    { icon: FaBatteryHalf, title: "Positive and negative", text: "Learn why some parts only work one way round." },
+  ],
+  "seven-segment-display": [
+    { icon: FaTh, title: "Seven segments", text: "See how seven small lights make up a digit." },
+    { icon: FaSlidersH, title: "Switch control", text: "Turn each segment on with its own switch." },
+    { icon: FaSortNumericDown, title: "Numbers 0 to 9", text: "Work out the right switches for every number." },
+    { icon: FaFont, title: "Letters and patterns", text: "Try new combinations and see what appears." },
+    { icon: FaCalculator, title: "Displays around us", text: "Spot them in calculators, lifts and scoreboards." },
+    { icon: FaPuzzlePiece, title: "Take the challenge", text: "How many different shapes can you make?" },
+  ],
+  "electronics-components": [
+    { icon: FaLightbulb, title: "Filament bulb", text: "See electricity turn into light." },
+    { icon: FaEye, title: "LED", text: "Connect it the right way round to make it glow." },
+    { icon: FaVolumeUp, title: "Buzzer", text: "Turn electricity into sound." },
+    { icon: FaBatteryHalf, title: "Capacitor", text: "Store a charge, then use it for a light or a buzz." },
+    { icon: FaArrowRight, title: "Diode", text: "Meet the one-way gate for electricity." },
+    { icon: FaSlidersH, title: "Resistors", text: "Change how brightly an LED shines." },
+  ],
+  "robot-car": [
+    { icon: FaCogs, title: "Motors and wiring", text: "Wire up the car and set its wheels turning." },
+    { icon: FaEye, title: "Infrared sensor", text: "Help your robot notice what is in front of it." },
+    { icon: FaMicrochip, title: "Electronic switches", text: "Use a transistor and a MOSFET to drive the motor." },
+    { icon: FaBan, title: "Obstacle detection", text: "The car stops when something is in its way." },
+    { icon: FaHandPaper, title: "Follow me", text: "Lead the car along with your hand." },
+    { icon: FaRunning, title: "Run away", text: "Watch it back off when you come close." },
+  ],
+};

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Countdown from "@/components/sale/Countdown";
 import KitPrice from "@/components/ui/KitPrice";
 import SaveTag from "@/components/sale/SaveTag";
 import { site } from "@/data/site";
@@ -31,6 +32,8 @@ export default function SaleBanner() {
           Special year-end prices on all our learning kits. Give your
           child&apos;s curiosity a head start!
         </p>
+
+        <Countdown className="mt-6 text-[#fbf3e0]" />
 
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {kits.map((kit) => (

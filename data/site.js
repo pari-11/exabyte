@@ -2,6 +2,8 @@ export const site = {
   // Kit discount switch: true shows the sale prices (with the original price
   // crossed out in red). Set it to false to show the normal prices again.
   discountActive: true,
+  // When the countdown timers run out: 6 am on 1 January 2027, India time.
+  saleEnds: "2027-01-01T06:00:00+05:30",
   // Christmas switch: true gives the homepage stat cards their red, snowy look.
   // Set it to false to go back to normal.
   christmas: true,

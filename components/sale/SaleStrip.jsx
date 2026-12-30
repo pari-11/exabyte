@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Countdown from "@/components/sale/Countdown";
 import PartyPopper from "@/components/sale/PartyPopper";
 import { site } from "@/data/site";
 import { biggestSaving, lowestPrice } from "@/lib/sale";
@@ -25,6 +26,7 @@ export default function SaleStrip() {
       <span>Kits starting from {lowestPrice}</span>
       <span aria-hidden="true">•</span>
       <span className="font-bold text-[#ffe08a]">Save up to {biggestSaving}</span>
+      <Countdown compact className="rounded bg-black/25 px-2 py-0.5" />
       {!isAurolynx && (
         <span className="rounded-full bg-white px-3 py-0.5 text-xs font-bold uppercase text-[#8f1f2b]">
           Shop now →
